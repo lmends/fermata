@@ -22,13 +22,14 @@ export const sabores: Sabor[] = [
   { id: 'lombinho-cremoso', nome: 'Lombinho cremoso', grupo: 'salgada', ingredientes: `Lombo canadense, requeijão cremoso e ${fin}` },
   { id: 'pepperoni', nome: 'Pepperoni', grupo: 'salgada', ingredientes: `Pepperoni, requeijão cremoso e ${fin}` },
   { id: 'bacon-geleia-abacaxi', nome: 'Bacon com geleia de abacaxi com pimenta', grupo: 'salgada', ingredientes: 'Bacon e finalização com parmesão e geleia de abacaxi com pimenta' },
-  { id: 'romeu-e-julieta', nome: 'Romeu e Julieta', grupo: 'doce', ingredientes: 'Massa de longa fermentação, creme de leite, mussarela, goiabada, cream cheese e finalização com parmesão' },
+  { id: 'romeu-e-julieta', nome: 'Romeu e Julieta', grupo: 'doce', ingredientes: 'Creme de leite, mussarela, goiabada e cream cheese, finalizada com parmesão' },
 ];
 
-export const combo = {
-  nome: 'Combo Fermata',
-  descricao: 'Escolha 2 pizzas + refrigerante 1 L',
-} as const;
+// Combos: composição de exemplo definida com o consultor; confirmar tamanhos e disponibilidade com o dono.
+export const combos = [
+  { id: 'familia', nome: 'Combo Família', selo: 'Para dividir', descricao: '2 pizzas salgadas + Coca-Cola 1 L', pizzas: ['pepperoni', 'frango-cremoso-bacon'], brotinho: false },
+  { id: 'casal', nome: 'Combo Casal', selo: 'Para dois', descricao: '1 pizza salgada + 1 brotinho doce + refrigerante 1 L', pizzas: ['marguerita', 'romeu-e-julieta'], brotinho: true },
+] as const;
 
 export const bebidas = [
   { id: 'coca', nome: 'Coca-Cola ou Zero', tamanho: '1 L' },

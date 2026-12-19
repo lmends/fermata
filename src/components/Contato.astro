@@ -2,6 +2,7 @@
 import { contato } from '../data/contato';
 import { linkPedidoGeral } from '../lib/whatsapp';
 import IconeChat from './IconeChat.astro';
+import IconeInstagram from './IconeInstagram.astro';
 ---
 <section class="secao" id="contato" aria-labelledby="cont-titulo">
   <div class="container cont">
@@ -12,7 +13,7 @@ import IconeChat from './IconeChat.astro';
     </div>
     <div class="cont-acoes">
       <a class="btn btn-ouro cont-ouro" href={linkPedidoGeral()} target="_blank" rel="noopener"><IconeChat /> Pedir no WhatsApp</a>
-      <a class="btn btn-contorno" href={contato.instagram} target="_blank" rel="noopener">Instagram {contato.instagramUser}</a>
+      <a class="btn btn-contorno" href={contato.instagram} target="_blank" rel="noopener"><IconeInstagram /> {contato.instagramUser}</a>
       <p class="cont-tel">{contato.telefoneExibicao}</p>
     </div>
   </div>

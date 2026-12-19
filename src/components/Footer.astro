@@ -3,6 +3,10 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import Xadrez from './Xadrez.astro';
 import { contato } from '../data/contato';
+import IconeInstagram from './IconeInstagram.astro';
+import IconeChat from './IconeChat.astro';
+import { linkPedidoGeral } from '../lib/whatsapp';
+const base = import.meta.env.BASE_URL;
 ---
 <Xadrez />
 <footer class="rodape fundo-verde-fundo">
@@ -13,9 +17,10 @@ import { contato } from '../data/contato';
       <p class="rodape-sub">Delivery de pizzas de longa fermentação · {contato.cidade}</p>
     </div>
     <nav class="rodape-nav" aria-label="Links do rodapé">
-      <a href={contato.instagram} target="_blank" rel="noopener">Instagram</a>
-      <a href="#cardapio">Cardápio</a>
-      <a href="#como-pedir">Como pedir</a>
+      <a class="rodape-icone" href={contato.instagram} target="_blank" rel="noopener"><IconeInstagram /> Instagram</a>
+      <a class="rodape-icone" href={linkPedidoGeral()} target="_blank" rel="noopener"><IconeChat /> WhatsApp</a>
+      <a href={`${base}#cardapio`}>Cardápio</a>
+      <a href={`${base}massa/`}>A massa</a>
     </nav>
   </div>
 </footer>
@@ -25,7 +30,9 @@ import { contato } from '../data/contato';
   .rodape-int { display: grid; gap: 1.4rem; align-items: center; justify-items: start; }
   @media (min-width: 52rem) { .rodape-int { grid-template-columns: auto 1fr auto; gap: 2rem; } }
   .rodape img { width: 4.5rem; height: 4.5rem; border-radius: 50%; }
-  .rodape-nome { font-family: var(--fonte-titulo); font-size: 1.5rem; color: var(--dourado); }
+  .rodape-nome { font-family: var(--fonte-marca); font-weight: 600; letter-spacing: 0.14em; font-size: 1.4rem; color: var(--dourado); }
+  .rodape-icone { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .rodape-icone :global(svg) { width: 1.3rem; height: 1.3rem; }
   .rodape-sub { font-size: 0.95rem; color: oklch(0.88 0.04 90); }
   .rodape-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
   .rodape-nav a { padding-block: 0.6rem; font-weight: 600; }

@@ -1,0 +1,43 @@
+---
+import { avaliacoes, temExemplo } from '../data/avaliacoes';
+import IconeGoogle from './IconeGoogle.astro';
+const estrelas = (n: number) => Array.from({ length: 5 }, (_, i) => i < n);
+---
+<section class="secao avaliacoes" id="avaliacoes" aria-labelledby="av-titulo">
+  <div class="container">
+    <h2 id="av-titulo">Quem provou, conta</h2>
+    {temExemplo && <p class="aviso-ficticio" role="note"><strong>Exemplos fictícios</strong> para montar o layout. Trocar por avaliações verdadeiras de clientes (real).</p>}
+    <ul class="av-lista">
+      {avaliacoes.map((a) => (
+        <li class="av-card">
+          <p class="av-estrelas" role="img" aria-label={`${a.estrelas} de 5 estrelas`}>
+            {estrelas(a.estrelas).map((on) => <svg viewBox="0 0 20 20" focusable="false" class:list={{ off: !on }}><path d="M10 1.8l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6l5.6-.6Z" /></svg>)}
+          </p>
+          <blockquote>{a.texto}</blockquote>
+          <p class="av-nome">{a.nome}{!a.real && <span> (exemplo)</span>}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="av-google">
+      <span class="btn btn-desligado" role="link" aria-disabled="true" tabindex="0"><IconeGoogle /> Avaliar no Google</span>
+      <p>Em breve: o perfil da Fermata no Google ainda não está liberado.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .avaliacoes { background: var(--creme); }
+  h2 { color: var(--verde); }
+  .aviso-ficticio { margin-top: 0.9rem; display: inline-block; padding: 0.4rem 0.8rem; border: 2px dashed var(--molho); border-radius: 0.6rem; font-size: 0.9rem; color: var(--tinta); background: oklch(0.96 0.03 60); }
+  .av-lista { margin-top: 1.6rem; display: grid; gap: 1rem; }
+  @media (min-width: 52rem) { .av-lista { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } }
+  .av-card { background: #fff9ec; border: 1px solid var(--creme-escuro); border-radius: var(--raio); padding: 1.3rem; box-shadow: 0 0.8rem 1.4rem -1.1rem oklch(0.3 0.05 80 / 0.5); display: grid; gap: 0.7rem; align-content: start; }
+  .av-estrelas { display: flex; gap: 0.15rem; }
+  .av-estrelas svg { width: 1.15rem; height: 1.15rem; fill: oklch(0.78 0.15 82); }
+  .av-estrelas svg.off { fill: var(--creme-escuro); }
+  blockquote { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--tinta); }
+  .av-nome { font-weight: 700; font-size: 0.95rem; color: var(--verde); }
+  .av-nome span { font-weight: 400; color: var(--tinta-suave); }
+  .av-google { margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; }
+  .btn-desligado { border-color: oklch(0.7 0.01 90); color: oklch(0.55 0.01 90); background: oklch(0.9 0.005 90); filter: grayscale(1); cursor: not-allowed; }
+  .av-google p { font-size: 0.95rem; color: var(--tinta-suave); }
+</style>

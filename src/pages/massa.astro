@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Xadrez from '../components/Xadrez.astro';
+import Footer from '../components/Footer.astro';
+import CtaFlutuante from '../components/CtaFlutuante.astro';
+import FioScroll from '../components/FioScroll.astro';
+import IconeChat from '../components/IconeChat.astro';
+import { linkWhatsApp } from '../lib/whatsapp';
+const base = import.meta.env.BASE_URL;
+const etapas = [
+  { titulo: 'Descansa', texto: 'A massa de longa fermentação ganha tempo para crescer devagar. Sem pressa, sem atalho.' },
+  { titulo: 'Cresce', texto: 'Com o tempo ela fica leve, aerada e cheia de sabor.' },
+  { titulo: 'Vai ao forno', texto: 'Só então recebe a cobertura e assa até a borda ficar crocante e tostada.' },
+  { titulo: 'Chega quentinha', texto: 'Sai do forno e vem até você, com a molheira de brigadeiro para fechar a borda.' },
+];
+---
+<Base titulo="A massa | Fermata Pizzaria" descricao="Como é a massa de longa fermentação da Fermata Pizzaria, de São João del-Rei: descanso, crescimento e forno." caminho="massa/">
+  <Header />
+  <main id="conteudo">
+    <section class="massa-hero fundo-verde">
+      <div class="container massa-grade">
+        <div>
+          <h1>Boa massa pede uma pausa</h1>
+          <p class="massa-lead">É esse descanso que dá nome à Fermata. Na música, <em>fermata</em> é o sinal de segurar a nota um pouco mais. Na pizza, é deixar a massa crescer no tempo dela.</p>
+        </div>
+        <div class="massa-caixa" aria-hidden="true">
+          <svg class="massa-viva" viewBox="0 0 240 240" focusable="false">
+            <ellipse cx="120" cy="214" rx="86" ry="12" fill="oklch(0.15 0.04 148 / 0.4)" />
+            <circle cx="120" cy="116" r="100" fill="oklch(0.97 0.03 92)" stroke="oklch(0.80 0.13 88)" stroke-width="3" />
+            <g class="massa-poros" fill="oklch(0.88 0.05 88)">
+              <circle cx="82" cy="84" r="9" /><circle cx="150" cy="70" r="6" /><circle cx="168" cy="122" r="11" />
+              <circle cx="104" cy="140" r="7" /><circle cx="70" cy="150" r="5" /><circle cx="140" cy="168" r="8" />
+              <circle cx="112" cy="98" r="4" /><circle cx="184" cy="90" r="4" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <Xadrez />
+    <section class="secao" aria-labelledby="passos-titulo">
+      <div class="container">
+        <h2 id="passos-titulo">Do descanso ao forno</h2>
+        <ol class="etapas">
+          {etapas.map((e, i) => (
+            <li class="etapa">
+              <span class="etapa-num" aria-hidden="true">{i + 1}</span>
+              <div><h3>{e.titulo}</h3><p>{e.texto}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div class="massa-acoes">
+          <a class="btn btn-ouro massa-pedir" href={linkWhatsApp('Olá, Fermata! Quero pedir uma pizza. Vim pelo site.')} target="_blank" rel="noopener"><IconeChat /> Pedir no WhatsApp</a>
+          <a class="btn btn-contorno" href={`${base}#cardapio`}>Ver o cardápio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <FioScroll />
+  <CtaFlutuante />
+</Base>
+<style>
+  .massa-hero { padding-block: clamp(2.5rem, 8vw, 6rem); overflow: clip; }
+  .massa-grade { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 52rem) { .massa-grade { grid-template-columns: 1.2fr 0.8fr; } }
+  h1 { color: var(--creme); }
+  .massa-lead { margin-top: 1.2rem; font-size: clamp(1.05rem, 2.6vw, 1.3rem); color: oklch(0.9 0.04 90); max-width: 38ch; }
+  .massa-caixa { width: min(60%, 18rem); margin-inline: auto; }
+  .massa-viva { width: 100%; transform-origin: 50% 90%; }
+  h2 { color: var(--verde); }
+  .etapas { margin-top: 1.6rem; display: grid; gap: 1.2rem; max-width: 46rem; }
+  .etapa { display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; align-items: start; padding-top: 1.1rem; border-top: 2px solid var(--dourado-escuro); }
+  .etapa-num { font-family: var(--fonte-titulo); font-size: 2.6rem; line-height: 1; color: var(--molho); }
+  .etapa h3 { color: var(--verde); }
+  .etapa p { margin-top: 0.3rem; color: var(--tinta-suave); }
+  .massa-acoes { margin-top: 2.4rem; display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; }
+  .massa-pedir { background: var(--verde); color: var(--creme); }
+</style>

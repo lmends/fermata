@@ -2,14 +2,21 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import IconeChat from './IconeChat.astro';
+import IconeInstagram from './IconeInstagram.astro';
+import { contato } from '../data/contato';
+const base = import.meta.env.BASE_URL;
 import { linkPedidoGeral } from '../lib/whatsapp';
 ---
 <header class="topo">
   <div class="container topo-int">
-    <a class="marca" href="#inicio" aria-label="Fermata Pizzaria, início">
+    <a class="marca" href={base} aria-label="Fermata Pizzaria, início">
       <Image src={logo} alt="" width={64} height={64} densities={[1, 2]} loading="eager" />
       <span class="marca-nome">Fermata <span>Pizzaria</span></span>
     </a>
+    <nav class="topo-nav" aria-label="Principal">
+      <a href={`${base}massa/`}>A massa</a>
+      <a class="topo-ig" href={contato.instagram} target="_blank" rel="noopener" aria-label="Instagram da Fermata"><IconeInstagram /></a>
+    </nav>
     <a class="btn btn-claro btn-pequeno topo-cta" href={linkPedidoGeral()} target="_blank" rel="noopener">
       <IconeChat /> Pedir no WhatsApp
     </a>
@@ -20,7 +27,12 @@ import { linkPedidoGeral } from '../lib/whatsapp';
   .topo-int { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; }
   .marca { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
   .marca img { width: 3.25rem; height: 3.25rem; border-radius: 50%; }
-  .marca-nome { font-family: var(--fonte-titulo); font-size: 1.3rem; line-height: 1; }
+  .marca-nome { font-family: var(--fonte-marca); font-weight: 600; font-size: 1.3rem; letter-spacing: 0.14em; line-height: 1; }
   .marca-nome span { display: block; font-family: var(--fonte-script); font-size: 1.35rem; letter-spacing: 0; color: var(--dourado); margin-top: 0.1rem; }
-  @media (max-width: 30rem) { .topo-cta { display: none; } }
+  .topo-nav { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+  .topo-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.7rem; font-weight: 700; text-decoration: none; border-radius: 999px; }
+  .topo-nav a:hover { color: var(--dourado); }
+  .topo-ig { padding-inline: 0.55rem !important; }
+  .topo-ig :global(svg) { width: 1.5rem; height: 1.5rem; }
+  @media (max-width: 40rem) { .topo-cta { display: none; } }
 </style>

@@ -10,7 +10,7 @@
       .fio-linha {
         position: absolute; inset: 0;
         background: linear-gradient(90deg, var(--choco-escuro), var(--choco) 45%, var(--choco-luz) 70%, var(--choco));
-        border-radius: 0 0 0 3px;
+        transform-origin: top; border-radius: 0 0 0 3px;
         animation: fio-desce linear both; animation-timeline: scroll(root block);
       }
       .fio-gota {
@@ -19,8 +19,8 @@
         border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
         animation: gota-desce linear both; animation-timeline: scroll(root block);
       }
-      @keyframes fio-desce { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-      @keyframes gota-desce { from { translate: 0 0; } to { translate: 0 calc(100dvh - 4px); } }
+      @keyframes fio-desce { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+      @keyframes gota-desce { from { transform: translateY(0); } to { transform: translateY(calc(100dvh - 4px)); } }
     }
   }
 </style>

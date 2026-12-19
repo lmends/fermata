@@ -14,20 +14,23 @@ const brilho = gotas.map(({ x, l }) =>
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g fill="#4a2f22"><rect width="${W}" height="9"/>${corpo}</g>${brilho}</svg>`;
 const uri = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 ---
-<div class="gotejar" aria-hidden="true" style={`--tile: ${uri}`}></div>
+<div class="gotejar" aria-hidden="true"><div class="gotejar-cortina" style={`--tile: ${uri}`}></div></div>
 <style>
   .gotejar { position: relative; z-index: 3; height: 0; }
-  .gotejar::before {
-    content: ''; position: absolute; inset-inline: 0; top: 0; height: 120px;
+  .gotejar-cortina {
+    position: absolute; inset-inline: 0; top: 0; height: 120px; overflow: hidden;
+  }
+  .gotejar-cortina::before {
+    content: ''; position: absolute; inset: 0;
     background: var(--tile) 0 0 / 420px 120px repeat-x;
   }
   @media (prefers-reduced-motion: no-preference) {
     @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      @keyframes derrete { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -10px 0); } }
-      .gotejar::before {
+      @keyframes derrete { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+      .gotejar-cortina::before {
         animation: derrete linear both;
         animation-timeline: view();
-        animation-range: entry 20% cover 45%;
+        animation-range: entry 25% cover 40%;
       }
     }
   }

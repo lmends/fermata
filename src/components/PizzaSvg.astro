@@ -1,8 +1,9 @@
 ---
 // Ilustração provisória de cada sabor (até existirem fotos reais da Fermata).
 // Gerada por código: camadas de borda, molho, queijo e coberturas distribuídas de forma determinística.
-interface Props { sabor: string; class?: string }
-const { sabor, class: cls } = Astro.props;
+interface Props { sabor: string; class?: string; uid?: string }
+const { sabor, class: cls, uid } = Astro.props;
+const k = uid ?? sabor;
 
 let seed = [...sabor].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -26,23 +27,23 @@ const brancos = pontos(cremoso ? 8 : 0, 30, 4);
 ---
 <svg class:list={['pizza-svg', cls]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   <defs>
-    <radialGradient id={`borda-${sabor}`} cx="38%" cy="32%" r="80%">
+    <radialGradient id={`borda-${k}`} cx="38%" cy="32%" r="80%">
       <stop offset="0" stop-color="#f0c27a" /><stop offset="0.6" stop-color="#d89a4d" /><stop offset="1" stop-color="#b16d2c" />
     </radialGradient>
-    <radialGradient id={`queijo-${sabor}`} cx="40%" cy="35%" r="75%">
+    <radialGradient id={`queijo-${k}`} cx="40%" cy="35%" r="75%">
       <stop offset="0" stop-color={doce ? '#f6e3b0' : '#fbdf86'} /><stop offset="1" stop-color={doce ? '#e8c985' : '#efbf55'} />
     </radialGradient>
   </defs>
-  <g id={`pz-${sabor}`}>
+  <g id={`pz-${k}`}>
   <ellipse cx="51" cy="94" rx="40" ry="5" fill="#3a2410" opacity=".22" />
   <!-- borda -->
-  <circle cx="50" cy="50" r="48" fill={`url(#borda-${sabor})`} />
+  <circle cx="50" cy="50" r="48" fill={`url(#borda-${k})`} />
   <circle cx="50" cy="50" r="46" fill="none" stroke="#fff3d6" stroke-opacity=".35" stroke-width="1.2" />
   {pontos(14, 44, 1.2).map((p) => <circle cx={p.x} cy={p.y} r={f(0.9 + p.s)} fill="#8c4f1f" opacity=".35" />)}
   <!-- molho aparecendo na beirada -->
   <circle cx="50" cy="50" r="40" fill={doce ? '#f2dcae' : '#c23b24'} />
   <!-- queijo -->
-  <circle cx="50" cy="50" r="38.2" fill={`url(#queijo-${sabor})`} />
+  <circle cx="50" cy="50" r="38.2" fill={`url(#queijo-${k})`} />
   {queijo.map((p) => <ellipse cx={p.x} cy={p.y} rx={p.w} ry={p.h} transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#fff0b8" opacity=".5" />)}
   {torrado.map((p) => <circle cx={p.x} cy={p.y} r={f(1.2 + p.s * 1.4)} fill="#c98a2e" opacity=".38" />)}
 

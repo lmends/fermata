@@ -17,9 +17,10 @@ const falha = (m) => { console.error('FALHA:', m); erros++; };
 for (const f of htmls) {
   const html = readFileSync(f, 'utf8');
   const visivel = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
-  if (/R\$|reais/i.test(visivel)) falha(`${f}: contém preço/valor em reais`);
+  if (/R\$|\d\s*reais/i.test(visivel)) falha(`${f}: contém preço/valor em reais`);
   const wa = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
-  if (wa.length < 12) falha(`${f}: esperados ≥12 links do WhatsApp, achei ${wa.length}`);
+  const minimo = f.endsWith('dist\\index.html') || f === 'dist/index.html' ? 12 : 2;
+  if (wa.length < minimo) falha(`${f}: esperados ≥${minimo} links do WhatsApp, achei ${wa.length}`);
   for (const u of wa) {
     if (!u.startsWith('https://wa.me/5532984015105?text=')) falha(`${f}: link inesperado ${u}`);
   }

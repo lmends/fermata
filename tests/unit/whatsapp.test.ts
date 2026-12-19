@@ -14,12 +14,12 @@ test('link por sabor cita o sabor exato', () => {
   assert.equal(texto(linkPedidoSabor('Pepperoni')), 'Olá, Fermata! Quero pedir a pizza *Pepperoni*. Vim pelo site.');
 });
 
-test('combo cita o Combo Fermata', () => {
-  assert.match(texto(linkPedidoCombo()), /\*Combo Fermata\*/);
+test('combo cita o nome e a composição', () => {
+  assert.match(texto(linkPedidoCombo('Combo Casal', '1 pizza + 1 brotinho')), /\*Combo Casal\* \(1 pizza \+ 1 brotinho\)/);
 });
 
 test('mensagens não contêm preço', () => {
-  for (const url of [linkPedidoGeral(), linkPedidoCombo(), linkPedidoSabor('Calabresa'), linkWhatsApp('x')]) {
+  for (const url of [linkPedidoGeral(), linkPedidoCombo('Combo Família', '2 pizzas'), linkPedidoSabor('Calabresa'), linkWhatsApp('x')]) {
     assert.doesNotMatch(texto(url), /R\$/);
   }
 });

@@ -1,76 +1,40 @@
 /*
- * Movimento: CSS nativo (scroll-driven animations), só transform/opacity/clip-path.
+ * Movimento: scroll-driven animations só com transform/opacity (rodam no compositor, fluidas no celular).
  * Estado padrão = estado final. Sem suporte ou com "reduzir movimento": página estática completa.
+ * Nada de clip-path/filter animados no scroll (pesam no celular).
  */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    /* Hero: a fatia sobe devagar enquanto a página rola */
-    @keyframes fatia-sobe {
-      to { transform: translateY(-3.5rem) rotate(-1.5deg); }
-    }
-    .hero-imagem {
-      animation: fatia-sobe linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 90vh;
-    }
+    /* Hero: a foto sobe devagar ao rolar */
+    @keyframes foto-sobe { to { transform: translateY(-2.5rem); } }
+    .hero-imagem { animation: foto-sobe linear both; animation-timeline: scroll(root block); animation-range: 0 80vh; }
 
-    /* Fermentação: a massa cresce enquanto a seção atravessa a tela */
-    @keyframes massa-cresce {
-      from { transform: scale(0.52); }
-      60%, to { transform: scale(1); }
-    }
-    .massa-viva {
-      animation: massa-cresce linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 55%;
-    }
-    @keyframes massa-poros {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .massa-poros {
-      animation: massa-poros linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 55%;
-    }
+    /* Massa (página /massa): cresce ao atravessar a tela */
+    @keyframes massa-cresce { from { transform: scale(0.6); } 70%, to { transform: scale(1); } }
+    .massa-viva { animation: massa-cresce linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes massa-poros { from { opacity: 0; } to { opacity: 1; } }
+    .massa-poros { animation: massa-poros linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
 
-    /* Brinde: o brigadeiro "escorre" de cima para baixo */
-    @keyframes escorre {
-      from { clip-path: inset(0 0 100% 0); }
-      to { clip-path: inset(0 0 0 0); }
-    }
-    .brinde-imagem {
-      animation: escorre linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 40%;
-    }
+    /* Fio do brinde: desliza para fora do cartão (a caixa recorta) */
+    @keyframes fio-cai { from { translate: -50% -101%; } to { translate: -50% 0; } }
+    .brinde-fio { animation: fio-cai linear both; animation-timeline: view(); animation-range: entry 45% cover 65%; }
 
-    @keyframes fio-cai { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -1rem 0); } }
-    .brinde-fio {
-      animation: fio-cai linear both;
-      animation-timeline: view();
-      animation-range: entry 55% cover 70%;
-    }
+    /* Foto do brinde: entra com leve zoom */
+    @keyframes foto-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+    .brinde-imagem { animation: foto-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
 
-    /* Pizzas do cardápio giram um pouco enquanto atravessam a tela */
-    @keyframes gira { from { rotate: -50deg; } to { rotate: 50deg; } }
-    .item-pizza :global(svg), .item-pizza svg {
-      animation: gira linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
+    /* Etapas surgem em sequência */
+    @keyframes etapa-entra { from { opacity: 0; transform: translateY(1.2rem); } }
+    .etapa { animation: etapa-entra linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
 
-    /* Etapas da fermentação surgem em sequência */
-    @keyframes etapa-entra {
-      from { opacity: 0; translate: 0 1.5rem; }
-    }
-    .etapa {
-      animation: etapa-entra linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+    /* Avaliações e fotos: entram de baixo */
+    .av-card, .polaroide { animation: etapa-entra linear both; animation-timeline: view(); animation-range: entry 5% entry 60%; }
+
+    /* Só em telas maiores: pizzas do cardápio giram */
+    @media (min-width: 48rem) {
+      @keyframes gira { from { rotate: -40deg; } to { rotate: 40deg; } }
+      .item-pizza svg { animation: gira linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     }
   }
-
-  /* Botão flutuante entra e sai suavemente */
   .cta-flutuante { transition: transform 0.45s var(--ease-saida), opacity 0.3s; }
 }

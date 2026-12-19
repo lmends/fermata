@@ -1,6 +1,7 @@
 ---
 import '@fontsource/shrikhand/400.css';
 import '@fontsource/yellowtail/400.css';
+import '@fontsource/cinzel/600.css';
 import '@fontsource-variable/schibsted-grotesk/index.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -8,12 +9,14 @@ import '../styles/motion.css';
 import shrikhand from '@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2?url';
 import { contato } from '../data/contato';
 
-const titulo = 'Fermata Pizzaria | Pizza de longa fermentação em São João del-Rei';
-const descricao = 'Delivery de pizzas de longa fermentação em São João del-Rei. Escolha o sabor e peça direto pelo WhatsApp.';
+interface Props { titulo?: string; descricao?: string; caminho?: string }
+const padraoT = 'Fermata Pizzaria | Pizza de longa fermentação em São João del-Rei';
+const padraoD = 'Delivery de pizzas de longa fermentação em São João del-Rei. Escolha o sabor e peça direto pelo WhatsApp.';
+const { titulo = padraoT, descricao = padraoD, caminho = '' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
 const og = `${site}${base}/og.jpg`;
-const url = `${site}${base}/`;
+const url = `${site}${base}/${caminho}`;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -46,7 +49,7 @@ const url = `${site}${base}/`;
     })} />
   </head>
   <body>
-    <a class="skip-link" href="#cardapio">Ir para o cardápio</a>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <slot />
   </body>
 </html>

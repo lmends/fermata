@@ -1,6 +1,7 @@
 ---
 import { sabores } from '../data/cardapio';
-// Esteira de sabores: reaproveita os SVGs do cardápio via <use> (sem duplicar o HTML).
+// Esteira de sabores: reaproveita os SVGs do cardápio via <use>.
+// Anda sozinha, para quando você toca/segura e volta a andar ao soltar. Dá para arrastar com o dedo ou o mouse.
 const curtos: Record<string, string> = {
   'frango-cremoso-bacon': 'Frango c/ bacon',
   'bacon-geleia-abacaxi': 'Bacon e abacaxi',
@@ -8,7 +9,7 @@ const curtos: Record<string, string> = {
 const lista = [...sabores, ...sabores];
 ---
 <div class="esteira" aria-hidden="true">
-  <ul class="esteira-faixa">
+  <ul class="esteira-faixa" data-esteira>
     {lista.map((s) => (
       <li>
         <svg viewBox="0 0 100 100" focusable="false"><use href={`#pz-${s.id}`} /></svg>
@@ -17,17 +18,68 @@ const lista = [...sabores, ...sabores];
     ))}
   </ul>
 </div>
-<style>
-  .esteira { overflow: hidden; margin-top: clamp(2.5rem, 6vw, 4rem); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .esteira-faixa { display: flex; width: max-content; gap: clamp(1.4rem, 3vw, 2.4rem); padding-block: 0.5rem 0.2rem; }
-  .esteira li { display: grid; justify-items: center; gap: 0.55rem; flex: none; }
-  .esteira svg { width: clamp(5.4rem, 16vw, 7.5rem); height: auto; overflow: visible; }
-  .esteira span { font-family: var(--fonte-script); font-size: 1.35rem; line-height: 1; color: var(--dourado); white-space: nowrap; }
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes esteira { to { translate: -50% 0; } }
-    .esteira-faixa { animation: esteira 55s linear infinite; }
-    .esteira-faixa li:nth-child(odd) svg { animation: balanca 5s ease-in-out infinite alternate; }
-    @keyframes balanca { to { rotate: 14deg; } }
+<script>
+  const faixa = document.querySelector<HTMLElement>('[data-esteira]');
+  if (faixa) {
+    const movimento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let parado = false;
+    let retoma = 0;
+    let ultimo = 0;
+    let acum = 0;
+    const metade = () => faixa.scrollWidth / 2;
+    const pausar = () => { parado = true; clearTimeout(retoma); };
+    const soltar = (ms = 1400) => { clearTimeout(retoma); retoma = window.setTimeout(() => { parado = false; }, ms); };
+
+    // laço infinito: ao passar da metade (lista duplicada), volta sem salto visível
+    faixa.addEventListener('scroll', () => {
+      const m = metade();
+      if (faixa.scrollLeft >= m) faixa.scrollLeft -= m;
+      else if (faixa.scrollLeft <= 0) faixa.scrollLeft += m;
+    }, { passive: true });
+    faixa.scrollLeft = 1;
+
+    // toque: segura = para; solta = segue depois que a inércia acabar
+    faixa.addEventListener('touchstart', pausar, { passive: true });
+    faixa.addEventListener('touchend', () => soltar(1600), { passive: true });
+    faixa.addEventListener('touchcancel', () => soltar(1600), { passive: true });
+    faixa.addEventListener('wheel', () => { pausar(); soltar(1200); }, { passive: true });
+
+    // mouse: arrastar com o botão pressionado
+    let x0 = 0, s0 = 0, arrastando = false;
+    faixa.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      arrastando = true; x0 = e.clientX; s0 = faixa.scrollLeft; pausar();
+      faixa.setPointerCapture(e.pointerId); faixa.classList.add('arrastando');
+    });
+    faixa.addEventListener('pointermove', (e) => { if (arrastando) faixa.scrollLeft = s0 - (e.clientX - x0); });
+    const fim = () => { if (!arrastando) return; arrastando = false; faixa.classList.remove('arrastando'); soltar(600); };
+    faixa.addEventListener('pointerup', fim);
+    faixa.addEventListener('pointercancel', fim);
+
+    if (movimento) {
+      const passo = (t: number) => {
+        const dt = Math.min(t - ultimo, 64);
+        ultimo = t;
+        if (!parado && !document.hidden) {
+          acum += (dt / 1000) * 38; // px por segundo
+          const inteiro = Math.floor(acum);
+          if (inteiro) { faixa.scrollLeft += inteiro; acum -= inteiro; }
+        }
+        requestAnimationFrame(passo);
+      };
+      requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(passo); });
+    }
   }
-  @media (prefers-reduced-motion: reduce) { .esteira { overflow-x: auto; } }
+</script>
+<style>
+  .esteira { position: relative; margin-top: clamp(2rem, 6vw, 3.5rem); }
+  .esteira::before, .esteira::after { content: ''; position: absolute; top: 0; bottom: 0; width: 3rem; z-index: 1; pointer-events: none; }
+  .esteira::before { left: 0; background: linear-gradient(90deg, var(--verde), transparent); }
+  .esteira::after { right: 0; background: linear-gradient(270deg, var(--verde), transparent); }
+  .esteira-faixa { display: flex; gap: clamp(1.4rem, 3vw, 2.4rem); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: 1.5rem; padding-block: 0.5rem 0.2rem; cursor: grab; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+  .esteira-faixa::-webkit-scrollbar { display: none; }
+  .esteira-faixa.arrastando { cursor: grabbing; user-select: none; }
+  .esteira li { display: grid; justify-items: center; gap: 0.55rem; flex: none; }
+  .esteira svg { width: clamp(5rem, 16vw, 7.5rem); height: auto; overflow: visible; pointer-events: none; }
+  .esteira span { font-family: var(--fonte-script); font-size: 1.35rem; line-height: 1; color: var(--dourado); white-space: nowrap; user-select: none; }
 </style>

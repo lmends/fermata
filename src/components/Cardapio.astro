@@ -1,5 +1,5 @@
 ---
-import { sabores, combo, bebidas, baseComum } from '../data/cardapio';
+import { sabores, combos, bebidas, baseComum } from '../data/cardapio';
 import { linkPedidoSabor, linkPedidoCombo } from '../lib/whatsapp';
 import IconeChat from './IconeChat.astro';
 import PizzaSvg from './PizzaSvg.astro';
@@ -9,7 +9,33 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
 <section class="secao cardapio" id="cardapio" aria-labelledby="card-titulo">
   <div class="container">
     <h2 id="card-titulo">Cardápio</h2>
-    <p class="card-intro">Toque em “Pedir” no sabor escolhido: o WhatsApp abre com o pedido começado. Tamanho, valores e entrega a gente combina por lá.</p>
+    <p class="card-intro">Toque em “Pedir”: o WhatsApp abre com o sabor escolhido. Tamanho, valores e entrega a gente combina por lá.</p>
+
+    <h3 class="grupo-titulo" id="combos">Combos</h3>
+    <ul class="combos">
+      {combos.map((c) => (
+        <li class="combo fundo-verde">
+          <div class="combo-vitrine" aria-hidden="true">
+            {c.pizzas.map((id, i) => (
+              <svg class:list={['combo-pizza', `p${i}`]} viewBox="0 0 100 100" focusable="false"><use href={`#pz-${id}`} /></svg>
+            ))}
+            {c.brotinho && <span class="combo-selo-b">brotinho</span>}
+            <svg class="combo-garrafa" viewBox="0 0 40 100" focusable="false">
+              <rect x="15" y="2" width="10" height="7" rx="2" fill="#c9301f" />
+              <path d="M15 9h10v12c0 6 7 9 7 20v50a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7V41c0-11 7-14 7-20Z" fill="#3a1d14" />
+              <rect x="8" y="48" width="24" height="22" fill="#c9301f" /><path d="M8 58q6-5 12 0t12 0" stroke="#fff4e0" stroke-width="2" fill="none" />
+              <path d="M12 30v56" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="combo-texto">
+            <p class="combo-selo">{c.selo}</p>
+            <h4>{c.nome}</h4>
+            <p>{c.descricao}</p>
+            <a class="btn btn-ouro" href={linkPedidoCombo(c.nome, c.descricao)} target="_blank" rel="noopener"><IconeChat /> Quero este combo</a>
+          </div>
+        </li>
+      ))}
+    </ul>
 
     <h3 class="grupo-titulo">Salgadas</h3>
     <p class="grupo-nota">{baseComum}, em todas as salgadas.</p>
@@ -44,14 +70,6 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
       ))}
     </ul>
 
-    <div class="combo fundo-verde">
-      <div>
-        <h3>{combo.nome}</h3>
-        <p>{combo.descricao}</p>
-      </div>
-      <a class="btn btn-ouro" href={linkPedidoCombo()} target="_blank" rel="noopener"><IconeChat /> Quero o combo</a>
-    </div>
-
     <h3 class="grupo-titulo">Bebidas</h3>
     <ul class="lista bebidas">
       {bebidas.map((b) => (
@@ -66,7 +84,7 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
   </div>
 </section>
 <style>
-  .cardapio { background: var(--creme-escuro); }
+  .cardapio { background: var(--creme-escuro); padding-top: calc(var(--espaco-secao) + 3rem); }
   .card-intro { margin-top: 1rem; font-size: 1.15rem; color: var(--tinta-suave); }
   .grupo-titulo { margin-top: clamp(2.8rem, 6vw, 4.2rem); color: var(--verde); text-decoration: underline wavy var(--molho) 2px; text-underline-offset: 0.35em; text-decoration-skip-ink: none; }
   .grupo-nota { margin-top: 0.4rem; color: var(--tinta-suave); font-size: 0.975rem; }
@@ -82,7 +100,27 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
   .item h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.25rem; line-height: 1.2; color: var(--verde); }
   .item p { margin-top: 0.3rem; font-size: 0.975rem; color: var(--tinta-suave); line-height: 1.45; }
   .item .btn { flex: none; }
-  .combo { margin-top: clamp(2.8rem, 6vw, 4.2rem); padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: var(--raio); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.4rem; }
-  .combo h3 { color: var(--dourado); font-size: clamp(1.8rem, 4vw, 2.4rem); }
-  .combo p { margin-top: 0.3rem; font-size: 1.15rem; }
+  .combos { margin-top: 1rem; display: grid; gap: 1rem; }
+  @media (min-width: 52rem) { .combos { grid-template-columns: 1fr 1fr; gap: 1.4rem; } }
+  .combo { border-radius: var(--raio); display: grid; grid-template-columns: minmax(7.5rem, 0.8fr) 1.2fr; align-items: center; gap: 0.6rem; padding: 1.1rem 1.1rem 1.1rem 0.6rem; overflow: hidden; }
+  .combo-vitrine { position: relative; aspect-ratio: 1; min-width: 0; }
+  .combo-pizza { position: absolute; width: 64%; height: auto; }
+  .combo-pizza.p0 { left: 2%; top: 4%; }
+  .combo-pizza.p1 { left: 22%; top: 36%; width: 58%; }
+  .combo-garrafa { position: absolute; right: 0; bottom: 0; width: 20%; height: auto; }
+  .combo-selo-b { position: absolute; left: 0; bottom: -4%; text-shadow: 0 1px 3px oklch(0.1 0.03 155); font-family: var(--fonte-script); font-size: 1.1rem; color: var(--dourado); }
+  .combo-texto h4 { margin: 0.1rem 0 0; font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.1; color: var(--dourado); }
+  .combo-selo { font-family: var(--fonte-script); font-size: 1.3rem; line-height: 1; color: oklch(0.88 0.06 90); }
+  .combo-texto p:not(.combo-selo) { margin-top: 0.4rem; font-size: 0.975rem; color: oklch(0.92 0.03 90); line-height: 1.4; }
+  .combo-texto .btn { margin-top: 0.8rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 0.975rem; }
+  @media (max-width: 39.99rem) {
+    .item { gap: 0.7rem; padding-block: 0.7rem; }
+    .item-pizza { width: 3.4rem; height: 3.4rem; }
+    .item h4 { font-size: 1.05rem; }
+    .item p { font-size: 0.85rem; margin-top: 0.15rem; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+    .item .btn { min-height: 2.4rem; padding: 0.3rem 0.85rem; font-size: 0.9rem; }
+    .grupo-titulo { margin-top: 2rem; }
+    .card-intro { font-size: 1rem; margin-top: 0.6rem; }
+    .combo { grid-template-columns: 6.2rem 1fr; padding: 0.9rem 0.9rem 0.9rem 0.3rem; }
+  }
 </style>

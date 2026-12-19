@@ -2,78 +2,46 @@
 import { Image } from 'astro:assets';
 import molheira from '../assets/brigadeiro-molheira.jpg';
 import { brinde } from '../data/cardapio';
-const etapas = [
-  { titulo: 'Descansa', texto: 'A massa de longa fermentação ganha tempo para crescer devagar.' },
-  { titulo: 'Cresce', texto: 'Com o tempo ela fica leve, aerada e cheia de sabor.' },
-  { titulo: 'Vai ao forno', texto: 'Só então recebe a cobertura e assa até a borda ficar crocante e tostada.' },
-];
+const base = import.meta.env.BASE_URL;
 ---
-<section class="secao fermentacao" id="fermentacao" aria-labelledby="ferm-titulo">
+<section class="secao fermentacao" id="brinde" aria-labelledby="brinde-titulo">
   <div class="container">
-    <div class="ferm-grade">
-      <div class="massa-caixa" aria-hidden="true">
-        <svg class="massa-viva" viewBox="0 0 240 240" focusable="false">
-          <ellipse cx="120" cy="214" rx="86" ry="12" fill="oklch(0.31 0.06 155 / 0.16)" />
-          <circle cx="120" cy="116" r="100" fill="oklch(0.97 0.03 92)" stroke="oklch(0.80 0.13 88)" stroke-width="3" />
-          <g class="massa-poros" fill="oklch(0.88 0.05 88)">
-            <circle cx="82" cy="84" r="9" /><circle cx="150" cy="70" r="6" /><circle cx="168" cy="122" r="11" />
-            <circle cx="104" cy="140" r="7" /><circle cx="70" cy="150" r="5" /><circle cx="140" cy="168" r="8" />
-            <circle cx="112" cy="98" r="4" /><circle cx="184" cy="90" r="4" />
-          </g>
-        </svg>
+    <div class="brinde-wrap">
+      <div class="brinde fundo-verde">
+        <div class="brinde-texto">
+          <h2 id="brinde-titulo">{brinde.titulo}</h2>
+          <p>{brinde.descricao}</p>
+        </div>
+        <figure class="brinde-figura">
+          <Image
+            class="brinde-imagem"
+            src={molheira}
+            alt="Mão despejando brigadeiro de uma molheira branca"
+            widths={[480, 797]}
+            sizes="(min-width: 60rem) 30rem, 90vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
-      <div class="ferm-texto">
-        <h2 id="ferm-titulo">Boa massa pede uma pausa</h2>
-        <p class="ferm-lead">É esse descanso que dá nome à Fermata e jeito à nossa pizza.</p>
-        <ol class="etapas">
-          {etapas.map((e) => (
-            <li class="etapa">
-              <h3>{e.titulo}</h3>
-              <p>{e.texto}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <span class="brinde-fio-caixa" aria-hidden="true"><span class="brinde-fio"></span></span>
     </div>
 
-    <div class="brinde-wrap">
-    <div class="brinde fundo-verde">
-      <div class="brinde-texto">
-        <h2>{brinde.titulo}</h2>
-        <p>{brinde.descricao}</p>
-      </div>
-      <figure class="brinde-figura">
-        <Image
-          class="brinde-imagem"
-          src={molheira}
-          alt="Mão despejando brigadeiro de uma molheira branca"
-          widths={[480, 797]}
-          sizes="(min-width: 60rem) 30rem, 90vw"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-    </div>
-    <span class="brinde-fio" aria-hidden="true"></span>
-    </div>
+    <a class="massa-chamada" href={`${base}massa/`}>
+      <span class="massa-chamada-texto">
+        <strong>Boa massa pede uma pausa</strong>
+        <span>Conheça a nossa massa de longa fermentação</span>
+      </span>
+      <span class="massa-chamada-seta" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 <style>
-  .ferm-grade { display: grid; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  @media (min-width: 52rem) { .ferm-grade { grid-template-columns: 0.8fr 1.2fr; } .massa-caixa { position: sticky; top: 3rem; } }
-  .massa-caixa { width: min(70%, 20rem); margin-inline: auto; }
-  .massa-viva { width: 100%; transform-origin: 50% 90%; }
-  .ferm-lead { margin-top: 1.2rem; font-size: 1.2rem; color: var(--tinta-suave); }
-  .etapas { margin-top: 2.5rem; display: grid; gap: 1.8rem; }
-  .etapa { padding-top: 1.4rem; border-top: 2px solid var(--dourado-escuro); }
-  .etapa h3 { color: var(--verde); }
-  .etapa p { margin-top: 0.5rem; color: var(--tinta-suave); }
-
-  .brinde-wrap { position: relative; z-index: 2; margin-top: clamp(4rem, 9vw, 7rem); }
+  .brinde-wrap { position: relative; z-index: 2; }
   /* O fio de brigadeiro da foto atravessa a borda do cartão e escorre para a seção seguinte. */
+  .brinde-fio-caixa { position: absolute; left: 50%; top: calc(100% - 1px); width: 1.2rem; height: 3.2rem; translate: -50% 0; overflow: hidden; pointer-events: none; }
   .brinde-fio {
-    position: absolute; left: 50%; top: calc(100% - 1px); translate: -50% 0;
-    width: 0.5rem; height: 5rem; border-radius: 0 0 0.3rem 0.3rem;
+    position: absolute; left: 50%; top: 0; translate: -50% 0; width: 0.5rem; height: 2.6rem; border-radius: 0 0 0.3rem 0.3rem;
     background: linear-gradient(90deg, var(--choco-escuro), var(--choco) 40%, var(--choco-luz) 62%, var(--choco));
   }
   .brinde-fio::after {
@@ -81,12 +49,24 @@ const etapas = [
     width: 0.85rem; height: 1.1rem; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
     background: radial-gradient(circle at 35% 30%, var(--choco-luz) 0 12%, var(--choco) 45%, var(--choco-escuro));
   }
-  @media (min-width: 52rem) { .brinde-fio { left: 74.3%; height: 15rem; } }
-  .brinde {  border-radius: var(--raio); overflow: hidden; display: grid; }
+  @media (min-width: 52rem) {
+    .brinde-fio-caixa { left: 74.3%; height: 15.6rem; }
+    .brinde-fio { height: 15rem; }
+  }
+  .brinde { border-radius: var(--raio); overflow: hidden; display: grid; }
   @media (min-width: 52rem) { .brinde { grid-template-columns: 1fr 1.1fr; align-items: stretch; } }
-  .brinde-texto { padding: clamp(1.8rem, 5vw, 3.5rem); align-self: center; }
-  .brinde-texto p { margin-top: 1rem; font-size: 1.15rem; color: oklch(0.9 0.04 90); }
+  .brinde-texto { padding: clamp(1.6rem, 5vw, 3.5rem); align-self: center; }
+  .brinde-texto p { margin-top: 1rem; font-size: 1.1rem; color: oklch(0.9 0.04 90); }
   .brinde-texto h2 { color: var(--dourado); }
   .brinde-figura { min-height: 14rem; background: var(--verde-fundo); }
   .brinde-figura :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .massa-chamada { margin-top: clamp(4rem, 8vw, 5rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; border: 2px solid var(--verde); border-radius: var(--raio); text-decoration: none; color: var(--verde); transition: background-color 0.25s, color 0.25s; }
+  .massa-chamada-texto { display: grid; gap: 0.15rem; }
+  .massa-chamada strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.3rem, 4vw, 1.8rem); line-height: 1.1; }
+  .massa-chamada-texto span { font-size: 0.975rem; color: var(--tinta-suave); }
+  .massa-chamada-seta { font-size: 1.8rem; transition: translate 0.3s var(--ease-saida); }
+  .massa-chamada:hover { background: var(--verde); color: var(--creme); }
+  .massa-chamada:hover .massa-chamada-texto span { color: oklch(0.9 0.04 90); }
+  .massa-chamada:hover .massa-chamada-seta { translate: 0.4rem 0; }
 </style>
