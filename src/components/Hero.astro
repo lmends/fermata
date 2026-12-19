@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import fatia from '../assets/fatia-brigadeiro.jpg';
 import IconeChat from './IconeChat.astro';
+import Esteira from './Esteira.astro';
 import SimboloFermata from './SimboloFermata.astro';
 import { linkPedidoGeral } from '../lib/whatsapp';
 ---
@@ -9,7 +10,7 @@ import { linkPedidoGeral } from '../lib/whatsapp';
   <div class="container hero-grade">
     <div class="hero-texto">
       <h1 id="hero-titulo">Boa pizza não tem pressa. Seu pedido, só um toque.</h1>
-      <p class="hero-sub">Pizzas de longa fermentação, em delivery, em São João del-Rei.</p>
+      <p class="hero-sub">Massa de longa fermentação, borda crocante e tostada e brigadeiro 50% cacau para fechar. Delivery em São João del-Rei.</p>
       <div class="hero-acoes">
         <a id="cta-hero" class="btn btn-ouro" href={linkPedidoGeral()} target="_blank" rel="noopener">
           <IconeChat /> Pedir no WhatsApp
@@ -29,11 +30,17 @@ import { linkPedidoGeral } from '../lib/whatsapp';
         fetchpriority="high"
         decoding="async"
       />
+      <span class="vapor" aria-hidden="true">
+        <svg viewBox="0 0 120 120" focusable="false">
+          <path d="M30 118 C18 96 44 82 30 58 C22 44 34 32 30 14" /><path d="M60 118 C48 92 74 78 60 52 C52 36 64 24 58 6" /><path d="M90 118 C78 98 102 84 90 62 C84 48 94 36 90 20" />
+        </svg>
+      </span>
     </figure>
   </div>
+  <Esteira />
 </section>
 <style>
-  .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(4rem, 9vw, 7rem); overflow-x: clip; position: relative; }
+  .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3.5rem, 8vw, 6rem); overflow-x: clip; position: relative; }
   .hero-grade { display: grid; gap: clamp(2rem, 6vw, 4rem); align-items: center; }
   @media (min-width: 60rem) { .hero-grade { grid-template-columns: 1.05fr 0.95fr; } }
   .hero-texto h1 { max-width: 14ch; }
@@ -42,6 +49,8 @@ import { linkPedidoGeral } from '../lib/whatsapp';
   .hero-link { font-weight: 700; color: var(--dourado); text-decoration-thickness: 2px; }
   .hero-link:hover { text-decoration-thickness: 4px; }
   .hero-texto { position: relative; z-index: 1; }
+  .vapor { position: absolute; left: 30%; top: 4%; width: 40%; aspect-ratio: 1; pointer-events: none; opacity: 0; }
+  .vapor svg { width: 100%; height: 100%; fill: none; stroke: oklch(0.99 0.01 90 / 0.3); stroke-width: 4; stroke-linecap: round; }
   .hero-imagem { position: relative; will-change: transform; }
   /* Fio de brigadeiro: cai de fora da tela e encontra o fio da foto (49,5% da largura). */
   .fio-choco {
@@ -57,6 +66,8 @@ import { linkPedidoGeral } from '../lib/whatsapp';
   @media (prefers-reduced-motion: no-preference) {
     @keyframes derrama { from { translate: -50% -100%; } }
     .fio-choco { animation: derrama 1.9s cubic-bezier(0.5, 0, 0.35, 1) 0.25s both; }
+    @keyframes vapor-sobe { 0% { opacity: 0; translate: 0 18%; } 35% { opacity: 1; } 100% { opacity: 0; translate: 0 -30%; } }
+    .vapor { animation: vapor-sobe 5.5s ease-out 2.2s infinite; }
     .hero-imagem img { animation: pousa 0.9s var(--ease-saida) both; }
     @keyframes pousa { from { opacity: 0; translate: 0 1.2rem; } }
   }

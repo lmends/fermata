@@ -33,6 +33,7 @@ const brancos = pontos(cremoso ? 8 : 0, 30, 4);
       <stop offset="0" stop-color={doce ? '#f6e3b0' : '#fbdf86'} /><stop offset="1" stop-color={doce ? '#e8c985' : '#efbf55'} />
     </radialGradient>
   </defs>
+  <g id={`pz-${sabor}`}>
   <ellipse cx="51" cy="94" rx="40" ry="5" fill="#3a2410" opacity=".22" />
   <!-- borda -->
   <circle cx="50" cy="50" r="48" fill={`url(#borda-${sabor})`} />
@@ -134,6 +135,7 @@ const brancos = pontos(cremoso ? 8 : 0, 30, 4);
     {[0, 1, 2, 3].map((i) => <line x1="50" y1="50" x2={f(50 - 38 * Math.cos((i * Math.PI) / 4))} y2={f(50 - 38 * Math.sin((i * Math.PI) / 4))} />)}
   </g>
   <path d="M16 34 A38 38 0 0 1 40 14" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" fill="none" />
+  </g>
 </svg>
 <style>
   .pizza-svg { width: 100%; height: 100%; overflow: visible; }

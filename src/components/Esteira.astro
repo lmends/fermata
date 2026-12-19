@@ -1,0 +1,33 @@
+---
+import { sabores } from '../data/cardapio';
+// Esteira de sabores: reaproveita os SVGs do cardápio via <use> (sem duplicar o HTML).
+const curtos: Record<string, string> = {
+  'frango-cremoso-bacon': 'Frango c/ bacon',
+  'bacon-geleia-abacaxi': 'Bacon e abacaxi',
+};
+const lista = [...sabores, ...sabores];
+---
+<div class="esteira" aria-hidden="true">
+  <ul class="esteira-faixa">
+    {lista.map((s) => (
+      <li>
+        <svg viewBox="0 0 100 100" focusable="false"><use href={`#pz-${s.id}`} /></svg>
+        <span>{curtos[s.id] ?? s.nome}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .esteira { overflow: hidden; margin-top: clamp(2.5rem, 6vw, 4rem); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .esteira-faixa { display: flex; width: max-content; gap: clamp(1.4rem, 3vw, 2.4rem); padding-block: 0.5rem 0.2rem; }
+  .esteira li { display: grid; justify-items: center; gap: 0.55rem; flex: none; }
+  .esteira svg { width: clamp(5.4rem, 16vw, 7.5rem); height: auto; overflow: visible; }
+  .esteira span { font-family: var(--fonte-script); font-size: 1.35rem; line-height: 1; color: var(--dourado); white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes esteira { to { translate: -50% 0; } }
+    .esteira-faixa { animation: esteira 55s linear infinite; }
+    .esteira-faixa li:nth-child(odd) svg { animation: balanca 5s ease-in-out infinite alternate; }
+    @keyframes balanca { to { rotate: 14deg; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .esteira { overflow-x: auto; } }
+</style>
