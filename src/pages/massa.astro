@@ -24,6 +24,8 @@ const etapas = [
           <h1>Boa massa pede uma pausa</h1>
           <p class="massa-lead">É esse descanso que dá nome à Fermata. Na música, <em>fermata</em> é o sinal de segurar a nota um pouco mais. Na pizza, é deixar a massa crescer no tempo dela.</p>
         </div>
+        <div class="massa-fotos">
+        <!-- FOTO DA MASSA: trocar o quadro tracejado por uma foto real -->
         <div class="massa-caixa" aria-hidden="true">
           <svg class="massa-viva" viewBox="0 0 240 240" focusable="false">
             <ellipse cx="120" cy="214" rx="86" ry="12" fill="oklch(0.15 0.04 148 / 0.4)" />
@@ -34,6 +36,8 @@ const etapas = [
               <circle cx="112" cy="98" r="4" /><circle cx="184" cy="90" r="4" />
             </g>
           </svg>
+        </div>
+        <div class="massa-slot" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -66,7 +70,10 @@ const etapas = [
   @media (min-width: 52rem) { .massa-grade { grid-template-columns: 1.2fr 0.8fr; } }
   h1 { color: var(--creme); }
   .massa-lead { margin-top: 1.2rem; font-size: clamp(1.05rem, 2.6vw, 1.3rem); color: oklch(0.9 0.04 90); max-width: 38ch; }
-  .massa-caixa { width: min(60%, 18rem); margin-inline: auto; }
+  .massa-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; }
+  @media (min-width: 52rem) { .massa-fotos { grid-template-columns: 1fr; } }
+  .massa-caixa { width: min(100%, 14rem); margin-inline: auto; }
+  .massa-slot { aspect-ratio: 4 / 3; border: 2px dashed oklch(0.82 0.1 90 / 0.55); border-radius: var(--raio); background: oklch(0.36 0.06 148); }
   .massa-viva { width: 100%; transform-origin: 50% 90%; }
   h2 { color: var(--verde); }
   .etapas { margin-top: 1.6rem; display: grid; gap: 1.2rem; max-width: 46rem; }

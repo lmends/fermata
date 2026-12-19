@@ -18,11 +18,9 @@ const polaroides = [
       {polaroides.map((p) => (
         <li class="polaroide" style={`--giro: ${p.giro}`}>
           <div class="foto"><PizzaSvg sabor={p.sabor} uid={`gal-${p.sabor}`} /></div>
-          <p>foto de cliente (exemplo)</p>
         </li>
       ))}
     </ul>
-    <p class="gal-chamada">Pediu? Marque a Fermata no Instagram e apareça por aqui.</p>
     <a class="btn btn-contorno" href={contato.instagram} target="_blank" rel="noopener"><IconeInstagram /> {contato.instagramUser}</a>
   </div>
 </section>
@@ -32,9 +30,9 @@ const polaroides = [
   .aviso-ficticio { margin-top: 0.9rem; display: inline-block; padding: 0.4rem 0.8rem; border: 2px dashed var(--molho); border-radius: 0.6rem; font-size: 0.9rem; background: oklch(0.96 0.03 60); }
   .gal-grade { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
   @media (min-width: 52rem) { .gal-grade { grid-template-columns: repeat(4, 1fr); gap: 1.6rem; } }
-  .polaroide { background: #fffaf0; padding: 0.6rem 0.6rem 0.4rem; box-shadow: 0 0.9rem 1.2rem -0.8rem oklch(0.25 0.05 60 / 0.55); rotate: var(--giro); }
+  .polaroide { background: #fffaf0; padding: 0.6rem 0.6rem 1.8rem; box-shadow: 0 0.9rem 1.2rem -0.8rem oklch(0.25 0.05 60 / 0.55); rotate: var(--giro); }
   .foto { aspect-ratio: 1; background: var(--verde); background-image: repeating-conic-gradient(var(--verde) 0 25%, var(--verde-claro) 0 50%); background-size: 1.6rem 1.6rem; display: grid; place-items: center; padding: 0.7rem; }
   .polaroide p { margin-top: 0.4rem; font-family: var(--fonte-script); font-size: 1.15rem; text-align: center; color: var(--tinta-suave); }
   .gal-chamada { margin-top: 1.8rem; font-size: 1.1rem; color: var(--tinta-suave); }
-  .galeria .btn { margin-top: 0.8rem; }
+  .galeria .btn { margin-top: 2rem; }
 </style>

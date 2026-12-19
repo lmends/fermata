@@ -14,7 +14,7 @@ import IconeInstagram from './IconeInstagram.astro';
     <div class="cont-acoes">
       <a class="btn btn-ouro cont-ouro" href={linkPedidoGeral()} target="_blank" rel="noopener"><IconeChat /> Pedir no WhatsApp</a>
       <a class="btn btn-contorno" href={contato.instagram} target="_blank" rel="noopener"><IconeInstagram /> {contato.instagramUser}</a>
-      <p class="cont-tel">{contato.telefoneExibicao}</p>
+      <a class="cont-tel" href={`tel:+${contato.whatsapp}`} aria-label={`Ligar para ${contato.telefoneExibicao}`}>{contato.telefoneExibicao}</a>
     </div>
   </div>
 </section>
@@ -27,5 +27,6 @@ import IconeInstagram from './IconeInstagram.astro';
   .cont-acoes { display: grid; gap: 0.9rem; justify-items: start; }
   .cont-ouro { background: var(--verde); color: var(--creme); }
   .cont-ouro:hover { background: var(--verde-claro); }
-  .cont-tel { font-size: 0.975rem; color: var(--tinta-suave); }
+  .cont-tel { margin-top: 0.4rem; font-family: var(--fonte-titulo); font-size: clamp(1.5rem, 5vw, 1.9rem); line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--verde); text-decoration: none; border-bottom: 2px solid var(--dourado); padding-bottom: 0.2rem; }
+  .cont-tel:hover { color: var(--molho); }
 </style>

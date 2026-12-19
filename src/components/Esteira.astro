@@ -8,12 +8,14 @@ const curtos: Record<string, string> = {
 };
 const lista = [...sabores, ...sabores];
 ---
-<div class="esteira" aria-hidden="true">
+<div class="esteira" role="region" aria-label="Sabores">
   <ul class="esteira-faixa" data-esteira>
-    {lista.map((s) => (
-      <li>
-        <svg viewBox="0 0 100 100" focusable="false"><use href={`#pz-${s.id}`} /></svg>
-        <span>{curtos[s.id] ?? s.nome}</span>
+    {lista.map((s, i) => (
+      <li aria-hidden={i >= sabores.length ? 'true' : undefined}>
+        <a href={`#sabor-${s.id}`} tabindex={i >= sabores.length ? -1 : undefined} aria-label={`Ver ${s.nome} no cardápio`}>
+          <svg viewBox="0 0 100 100" focusable="false"><use href={`#pz-${s.id}`} /></svg>
+          <span>{curtos[s.id] ?? s.nome}</span>
+        </a>
       </li>
     ))}
   </ul>
@@ -45,13 +47,15 @@ const lista = [...sabores, ...sabores];
     faixa.addEventListener('wheel', () => { pausar(); soltar(1200); }, { passive: true });
 
     // mouse: arrastar com o botão pressionado
-    let x0 = 0, s0 = 0, arrastando = false;
+    let x0 = 0, s0 = 0, arrastando = false, moveu = false;
     faixa.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse') return;
-      arrastando = true; x0 = e.clientX; s0 = faixa.scrollLeft; pausar();
+      arrastando = true; moveu = false; x0 = e.clientX; s0 = faixa.scrollLeft; pausar();
       faixa.setPointerCapture(e.pointerId); faixa.classList.add('arrastando');
     });
-    faixa.addEventListener('pointermove', (e) => { if (arrastando) faixa.scrollLeft = s0 - (e.clientX - x0); });
+    faixa.addEventListener('pointermove', (e) => { if (!arrastando) return; if (Math.abs(e.clientX - x0) > 5) moveu = true; faixa.scrollLeft = s0 - (e.clientX - x0); });
+    // arrastar com o mouse não deve abrir o link
+    faixa.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
     const fim = () => { if (!arrastando) return; arrastando = false; faixa.classList.remove('arrastando'); soltar(600); };
     faixa.addEventListener('pointerup', fim);
     faixa.addEventListener('pointercancel', fim);
@@ -79,7 +83,10 @@ const lista = [...sabores, ...sabores];
   .esteira-faixa { display: flex; gap: clamp(1.4rem, 3vw, 2.4rem); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: 1.5rem; padding-block: 0.5rem 0.2rem; cursor: grab; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
   .esteira-faixa::-webkit-scrollbar { display: none; }
   .esteira-faixa.arrastando { cursor: grabbing; user-select: none; }
-  .esteira li { display: grid; justify-items: center; gap: 0.55rem; flex: none; }
-  .esteira svg { width: clamp(5rem, 16vw, 7.5rem); height: auto; overflow: visible; pointer-events: none; }
+  .esteira li { flex: none; }
+  .esteira a { display: grid; justify-items: center; gap: 0.55rem; text-decoration: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; }
+  .esteira a:active svg { transform: scale(0.94); }
+  .esteira svg { transition: transform 0.2s var(--ease-saida); }
+  .esteira svg { width: clamp(5rem, 16vw, 7.5rem); height: auto; overflow: visible; }
   .esteira span { font-family: var(--fonte-script); font-size: 1.35rem; line-height: 1; color: var(--dourado); white-space: nowrap; user-select: none; }
 </style>

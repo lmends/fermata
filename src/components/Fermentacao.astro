@@ -24,10 +24,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           />
         </figure>
       </div>
-      <span class="brinde-fio-caixa" aria-hidden="true"><span class="brinde-fio"></span></span>
     </div>
 
     <a class="massa-chamada" href={`${base}/massa/`}>
+      <!-- FOTO DA MASSA: trocar este espaço por uma foto real (ex.: massa descansando) -->
+      <span class="massa-foto" aria-hidden="true">
+        <svg viewBox="0 0 80 80" focusable="false"><circle cx="40" cy="42" r="32" fill="oklch(0.97 0.03 92)" stroke="oklch(0.80 0.13 88)" stroke-width="2.5" /><g fill="oklch(0.88 0.05 88)"><circle cx="30" cy="32" r="4" /><circle cx="52" cy="28" r="3" /><circle cx="56" cy="46" r="5" /><circle cx="38" cy="50" r="3.5" /><circle cx="26" cy="52" r="2.5" /></g></svg>
+      </span>
       <span class="massa-chamada-texto">
         <strong>Boa massa pede uma pausa</strong>
         <span>Conheça a nossa massa de longa fermentação</span>
@@ -37,32 +40,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </div>
 </section>
 <style>
+  .fermentacao { padding-bottom: calc(var(--espaco-secao) * 0.4); }
   .brinde-wrap { position: relative; z-index: 2; }
-  /* O fio de brigadeiro da foto atravessa a borda do cartão e escorre para a seção seguinte. */
-  .brinde-fio-caixa { position: absolute; left: 50%; top: calc(100% - 1px); width: 1.2rem; height: 3.2rem; translate: -50% 0; overflow: hidden; pointer-events: none; }
-  .brinde-fio {
-    position: absolute; left: 50%; top: 0; translate: -50% 0; width: 0.5rem; height: 2.6rem; border-radius: 0 0 0.3rem 0.3rem;
-    background: linear-gradient(90deg, var(--choco-escuro), var(--choco) 40%, var(--choco-luz) 62%, var(--choco));
-  }
-  .brinde-fio::after {
-    content: ''; position: absolute; left: 50%; bottom: -0.45rem; translate: -50% 0;
-    width: 0.85rem; height: 1.1rem; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-    background: radial-gradient(circle at 35% 30%, var(--choco-luz) 0 12%, var(--choco) 45%, var(--choco-escuro));
-  }
-  @media (min-width: 52rem) {
-    .brinde-fio-caixa { left: 74.3%; height: 15.6rem; }
-    .brinde-fio { height: 15rem; }
-  }
   .brinde { border-radius: var(--raio); overflow: hidden; display: grid; }
-  @media (min-width: 52rem) { .brinde { grid-template-columns: 1fr 1.1fr; align-items: stretch; } }
-  .brinde-texto { padding: clamp(1.6rem, 5vw, 3.5rem); align-self: center; }
+  @media (min-width: 52rem) { .brinde { grid-template-columns: 1fr minmax(0, 27rem); align-items: center; gap: 1rem; } }
+  .brinde-texto { padding: clamp(1.6rem, 5vw, 3.5rem); }
   .brinde-texto p { margin-top: 1rem; font-size: 1.1rem; color: oklch(0.9 0.04 90); }
   .brinde-texto h2 { color: var(--dourado); }
-  .brinde-figura { min-height: 14rem; background: var(--verde-fundo); }
-  .brinde-figura :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  /* A foto é pequena (797 px): fica no tamanho natural, sem esticar nem recortar. */
+  .brinde-figura { margin: 0 clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem); }
+  @media (min-width: 52rem) { .brinde-figura { margin: clamp(1rem, 3vw, 2rem) clamp(1.2rem, 3vw, 2.4rem) clamp(1rem, 3vw, 2rem) 0; } }
+  .brinde-figura :global(img) { width: 100%; aspect-ratio: 797 / 324; object-fit: cover; border-radius: calc(var(--raio) - 0.2rem); }
 
-  .massa-chamada { margin-top: clamp(4rem, 8vw, 5rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; border: 2px solid var(--verde); border-radius: var(--raio); text-decoration: none; color: var(--verde); transition: background-color 0.25s, color 0.25s; }
-  .massa-chamada-texto { display: grid; gap: 0.15rem; }
+  .massa-chamada { margin-top: clamp(2rem, 5vw, 3rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; border: 2px solid var(--verde); border-radius: var(--raio); text-decoration: none; color: var(--verde); transition: background-color 0.25s, color 0.25s; }
+  .massa-foto { flex: none; width: clamp(4.2rem, 14vw, 5.6rem); aspect-ratio: 1; border-radius: 0.8rem; background: var(--verde); display: grid; place-items: center; padding: 0.4rem; }
+  .massa-chamada-texto { display: grid; gap: 0.15rem; margin-right: auto; }
   .massa-chamada strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.3rem, 4vw, 1.8rem); line-height: 1.1; }
   .massa-chamada-texto span { font-size: 0.975rem; color: var(--tinta-suave); }
   .massa-chamada-seta { font-size: 1.8rem; transition: translate 0.3s var(--ease-saida); }
