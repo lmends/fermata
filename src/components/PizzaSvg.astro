@@ -1,0 +1,140 @@
+---
+// Ilustração provisória de cada sabor (até existirem fotos reais da Fermata).
+// Gerada por código: camadas de borda, molho, queijo e coberturas distribuídas de forma determinística.
+interface Props { sabor: string; class?: string }
+const { sabor, class: cls } = Astro.props;
+
+let seed = [...sabor].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const f = (n: number) => +n.toFixed(1);
+
+// Pontos em espiral (ângulo áureo) dentro do raio R, com leve ruído.
+const pontos = (n: number, R: number, ruido = 2.2) =>
+  Array.from({ length: n }, (_, i) => {
+    const r = R * Math.sqrt((i + 0.6) / n) + (rnd() - 0.5) * ruido;
+    const a = i * 2.39996 + rnd() * 0.4;
+    return { x: f(50 + r * Math.cos(a)), y: f(50 + r * Math.sin(a)), rot: f(rnd() * 360), s: 0.85 + rnd() * 0.3 };
+  });
+
+const cremoso = ['frango-cremoso-bacon', 'frango-cremoso', 'lombinho-cremoso', 'pepperoni', 'quatro-queijos'].includes(sabor);
+const doce = sabor === 'romeu-e-julieta';
+
+const queijo = pontos(11, 33, 5).map((p) => ({ ...p, w: f(7 + rnd() * 7), h: f(4 + rnd() * 5) }));
+const torrado = pontos(9, 34, 6);
+const oregano = pontos(26, 36, 4);
+const brancos = pontos(cremoso ? 8 : 0, 30, 4);
+---
+<svg class:list={['pizza-svg', cls]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id={`borda-${sabor}`} cx="38%" cy="32%" r="80%">
+      <stop offset="0" stop-color="#f0c27a" /><stop offset="0.6" stop-color="#d89a4d" /><stop offset="1" stop-color="#b16d2c" />
+    </radialGradient>
+    <radialGradient id={`queijo-${sabor}`} cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color={doce ? '#f6e3b0' : '#fbdf86'} /><stop offset="1" stop-color={doce ? '#e8c985' : '#efbf55'} />
+    </radialGradient>
+  </defs>
+  <ellipse cx="51" cy="94" rx="40" ry="5" fill="#3a2410" opacity=".22" />
+  <!-- borda -->
+  <circle cx="50" cy="50" r="48" fill={`url(#borda-${sabor})`} />
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#fff3d6" stroke-opacity=".35" stroke-width="1.2" />
+  {pontos(14, 44, 1.2).map((p) => <circle cx={p.x} cy={p.y} r={f(0.9 + p.s)} fill="#8c4f1f" opacity=".35" />)}
+  <!-- molho aparecendo na beirada -->
+  <circle cx="50" cy="50" r="40" fill={doce ? '#f2dcae' : '#c23b24'} />
+  <!-- queijo -->
+  <circle cx="50" cy="50" r="38.2" fill={`url(#queijo-${sabor})`} />
+  {queijo.map((p) => <ellipse cx={p.x} cy={p.y} rx={p.w} ry={p.h} transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#fff0b8" opacity=".5" />)}
+  {torrado.map((p) => <circle cx={p.x} cy={p.y} r={f(1.2 + p.s * 1.4)} fill="#c98a2e" opacity=".38" />)}
+
+  {sabor === 'marguerita' && (<>
+    {pontos(7, 27).map((p) => (
+      <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${p.s})`}>
+        <circle r="7.6" fill="#c9301f" /><circle r="6" fill="#e5543b" /><circle r="3.3" fill="#f07a5a" opacity=".7" />
+        <circle cx="-2.6" cy="-1" r=".9" fill="#f7c9a8" /><circle cx="2.4" cy="1.4" r=".9" fill="#f7c9a8" /><circle cx="0" cy="3.2" r=".8" fill="#f7c9a8" />
+      </g>
+    ))}
+    {pontos(8, 31, 3).map((p) => (
+      <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}>
+        <path d="M0 -6 C5 -4 5 3 0 6 C-5 3 -5 -4 0 -6Z" fill="#3b7d34" /><path d="M0 -5 V5" stroke="#8fcb7a" stroke-width=".7" fill="none" /><path d="M0 -1 L2.6 -3 M0 1.6 L-2.6 -.6" stroke="#8fcb7a" stroke-width=".5" fill="none" />
+      </g>
+    ))}
+  </>)}
+
+  {sabor === 'quatro-queijos' && (<>
+    {pontos(6, 27).map((p) => <ellipse cx={p.x} cy={p.y} rx={f(5 + p.s * 2.5)} ry={f(3.6 + p.s * 2)} transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#e0ad3a" opacity=".85" />)}
+    {pontos(5, 25, 4).map((p) => <ellipse cx={p.x} cy={p.y} rx="6.5" ry="4.6" transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#fffaf0" />)}
+    {pontos(14, 33, 4).map((p) => <path d="M-3 0 Q0 -2 3 0" transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`} stroke="#fff6d8" stroke-width="1.5" stroke-linecap="round" fill="none" />)}
+  </>)}
+
+  {sabor === 'calabresa' && (<>
+    {pontos(8, 31, 4).map((p) => <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}><circle r="5.2" fill="none" stroke="#f3e0ee" stroke-width="1.3" /><circle r="3" fill="none" stroke="#d9b6d3" stroke-width="1" /></g>)}
+    {pontos(8, 28).map((p) => (
+      <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${p.s})`}>
+        <circle r="6.6" fill="#a8301f" /><circle r="5.4" fill="#cc4b30" /><circle cx="-2" cy="-1.6" r="1" fill="#f0a98c" /><circle cx="2" cy="1" r="1" fill="#f0a98c" /><circle cx="-.5" cy="2.8" r=".9" fill="#f0a98c" />
+      </g>
+    ))}
+  </>)}
+
+  {sabor === 'pepperoni' && (<>
+    {brancos.map((p) => <ellipse cx={p.x} cy={p.y} rx="5.5" ry="3.6" transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#fffaf0" opacity=".9" />)}
+    {pontos(10, 29).map((p) => (
+      <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${p.s})`}>
+        <circle r="6.8" fill="#8f2218" /><circle r="5.6" fill="#b83527" /><circle cx="-2" cy="-1.8" r="1.1" fill="#e07a5f" /><circle cx="1.8" cy="1.4" r="1" fill="#e07a5f" /><circle cx="-.4" cy="3" r=".8" fill="#e07a5f" /><circle cx="2.6" cy="-2.4" r=".7" fill="#e07a5f" />
+      </g>
+    ))}
+    {pontos(4, 30, 3).map((p) => <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}><circle r="4.6" fill="none" stroke="#c7a4d4" stroke-width="1.1" /></g>)}
+  </>)}
+
+  {(sabor === 'frango-cremoso' || sabor === 'frango-cremoso-bacon') && (<>
+    {brancos.map((p) => <ellipse cx={p.x} cy={p.y} rx="6" ry="4" transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#fffaf0" />)}
+    {pontos(22, 33, 3).map((p) => <path d="M-4 0 Q-1 -2.4 4 .4" transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`} stroke="#c99a5a" stroke-width="3.4" stroke-linecap="round" fill="none" />)}
+    {pontos(22, 33, 3).map((p) => <path d="M-3.6 -.3 Q-1 -2.1 3.6 .2" transform={`translate(${p.x} ${p.y}) rotate(${p.rot + 8})`} stroke="#f2dcae" stroke-width="2" stroke-linecap="round" fill="none" />)}
+  </>)}
+  {sabor === 'frango-cremoso-bacon' && (
+    <>{pontos(8, 30, 3).map((p) => (
+      <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}>
+        <path d="M-7 0 Q-4 -3 -1 0 T5 0 T9 -1" stroke="#a63d25" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        <path d="M-7 -.4 Q-4 -3.4 -1 -.4 T5 -.4 T9 -1.4" stroke="#e9a27a" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      </g>
+    ))}</>
+  )}
+
+  {sabor === 'lombinho-cremoso' && (<>
+    {brancos.map((p) => <ellipse cx={p.x} cy={p.y} rx="6" ry="4" transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#fffaf0" />)}
+    {pontos(9, 30).map((p) => (
+      <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${p.s})`}>
+        <ellipse rx="7" ry="5.6" fill="#c98a73" /><ellipse rx="5.8" ry="4.5" fill="#e8b4a0" /><ellipse cx="-1.4" cy="-1.2" rx="2.2" ry="1.2" fill="#f6d6c8" opacity=".8" />
+      </g>
+    ))}
+  </>)}
+
+  {sabor === 'bacon-geleia-abacaxi' && (<>
+    {pontos(9, 31, 3).map((p) => (
+      <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}>
+        <path d="M-7 0 Q-4 -3 -1 0 T5 0 T9 -1" stroke="#a63d25" stroke-width="3.4" stroke-linecap="round" fill="none" />
+        <path d="M-7 -.4 Q-4 -3.4 -1 -.4 T5 -.4 T9 -1.4" stroke="#e9a27a" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      </g>
+    ))}
+    {pontos(12, 32, 4).map((p) => <g transform={`translate(${p.x} ${p.y})`}><circle r={f(2.4 + p.s * 1.6)} fill="#f0a21f" opacity=".9" /><circle cx="-.8" cy="-.8" r=".9" fill="#ffe08a" /></g>)}
+    {pontos(9, 33, 3).map((p) => <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}><ellipse rx="3" ry="1.6" fill="#c8261d" /><ellipse rx="1.4" ry=".7" fill="#f26b4f" /></g>)}
+  </>)}
+
+  {sabor === 'romeu-e-julieta' && (<>
+    {pontos(8, 27).map((p) => <rect x="-5.5" y="-2.6" width="11" height="5.2" rx="2.4" transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`} fill="#a3283a" />)}
+    {pontos(8, 27).map((p) => <rect x="-4.2" y="-1.6" width="8" height="2" rx="1" transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`} fill="#cf5266" opacity=".8" />)}
+    {pontos(7, 29, 4).map((p) => <ellipse cx={p.x} cy={p.y} rx="4.8" ry="3.4" transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#fffaf0" />)}
+    {pontos(7, 29, 4).map((p) => <ellipse cx={f(p.x - 1)} cy={f(p.y - 1)} rx="2" ry="1.1" transform={`rotate(${p.rot} ${p.x} ${p.y})`} fill="#fff" opacity=".8" />)}
+  </>)}
+
+  <!-- orégano e brilho -->
+  {sabor !== 'romeu-e-julieta' && oregano.map((p) => <rect x="-.9" y="-.4" width="1.8" height=".8" rx=".4" transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`} fill="#3f6b2c" />)}
+  {sabor === 'romeu-e-julieta' && oregano.slice(0, 10).map((p) => <circle cx={p.x} cy={p.y} r=".7" fill="#fff6e0" opacity=".9" />)}
+  <!-- fatias -->
+  <g stroke="#7a4310" stroke-opacity=".22" stroke-width=".6">
+    {[0, 1, 2, 3].map((i) => <line x1="50" y1="50" x2={f(50 + 38 * Math.cos((i * Math.PI) / 4))} y2={f(50 + 38 * Math.sin((i * Math.PI) / 4))} />)}
+    {[0, 1, 2, 3].map((i) => <line x1="50" y1="50" x2={f(50 - 38 * Math.cos((i * Math.PI) / 4))} y2={f(50 - 38 * Math.sin((i * Math.PI) / 4))} />)}
+  </g>
+  <path d="M16 34 A38 38 0 0 1 40 14" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" fill="none" />
+</svg>
+<style>
+  .pizza-svg { width: 100%; height: 100%; overflow: visible; }
+</style>

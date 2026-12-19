@@ -20,7 +20,6 @@ const uri = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   .gotejar::before {
     content: ''; position: absolute; inset-inline: 0; top: 0; height: 120px;
     background: var(--tile) 0 0 / 420px 120px repeat-x;
-    filter: drop-shadow(0 6px 5px oklch(0.15 0.03 45 / 0.35));
   }
   @media (prefers-reduced-motion: no-preference) {
     @supports ((animation-timeline: view()) and (animation-range: entry)) {

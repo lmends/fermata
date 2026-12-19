@@ -52,6 +52,14 @@
       animation-range: entry 55% cover 70%;
     }
 
+    /* Pizzas do cardápio giram um pouco enquanto atravessam a tela */
+    @keyframes gira { from { rotate: -50deg; } to { rotate: 50deg; } }
+    .item-pizza :global(svg), .item-pizza svg {
+      animation: gira linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
     /* Etapas da fermentação surgem em sequência */
     @keyframes etapa-entra {
       from { opacity: 0; translate: 0 1.5rem; }

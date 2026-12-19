@@ -1,8 +1,9 @@
 /* Cores estimadas a partir do logo e das artes do Instagram. Validar com o dono. */
 :root {
-  --verde: oklch(0.31 0.06 155);
-  --verde-fundo: oklch(0.25 0.05 155);
-  --verde-claro: oklch(0.40 0.06 155);
+  --verde: oklch(0.32 0.06 148);
+  --verde-fundo: oklch(0.255 0.05 148);
+  --verde-claro: oklch(0.41 0.06 148);
+  --molho: oklch(0.55 0.18 31);
   --dourado: oklch(0.80 0.13 88);
   --dourado-escuro: oklch(0.52 0.10 80);
   --creme: oklch(0.955 0.025 90);

@@ -5,6 +5,7 @@ import '@fontsource-variable/schibsted-grotesk/index.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/motion.css';
+import shrikhand from '@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2?url';
 import { contato } from '../data/contato';
 
 const titulo = 'Fermata Pizzaria | Pizza de longa fermentação em São João del-Rei';
@@ -17,6 +18,7 @@ const url = `${site}${base}/`;
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <link rel="preload" href={shrikhand} as="font" type="font/woff2" crossorigin />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>

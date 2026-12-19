@@ -2,6 +2,7 @@
 import { sabores, combo, bebidas, baseComum } from '../data/cardapio';
 import { linkPedidoSabor, linkPedidoCombo } from '../lib/whatsapp';
 import IconeChat from './IconeChat.astro';
+import PizzaSvg from './PizzaSvg.astro';
 const salgadas = sabores.filter((s) => s.grupo === 'salgada');
 const doces = sabores.filter((s) => s.grupo === 'doce');
 ---
@@ -15,6 +16,7 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
     <ul class="lista">
       {salgadas.map((s) => (
         <li class="item">
+          <span class="item-pizza"><PizzaSvg sabor={s.id} /></span>
           <div class="item-texto">
             <h4>{s.nome}</h4>
             <p>{s.ingredientes}</p>
@@ -30,6 +32,7 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
     <ul class="lista">
       {doces.map((s) => (
         <li class="item">
+          <span class="item-pizza"><PizzaSvg sabor={s.id} /></span>
           <div class="item-texto">
             <h4>{s.nome}</h4>
             <p>{s.ingredientes}</p>
@@ -65,7 +68,7 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
 <style>
   .cardapio { background: var(--creme-escuro); }
   .card-intro { margin-top: 1rem; font-size: 1.15rem; color: var(--tinta-suave); }
-  .grupo-titulo { margin-top: clamp(2.8rem, 6vw, 4.2rem); color: var(--verde); }
+  .grupo-titulo { margin-top: clamp(2.8rem, 6vw, 4.2rem); color: var(--verde); text-decoration: underline wavy var(--molho) 2px; text-underline-offset: 0.35em; text-decoration-skip-ink: none; }
   .grupo-nota { margin-top: 0.4rem; color: var(--tinta-suave); font-size: 0.975rem; }
   .lista { margin-top: 1rem; border-top: 2px solid var(--verde); }
   @media (min-width: 52rem) {
@@ -73,7 +76,9 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
     .lista .item:nth-child(2) { border-top: 0; }
   }
   .item { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding-block: 1.2rem; border-bottom: 1px dashed var(--dourado-escuro); }
-  .item-texto { min-width: 0; }
+  .item-texto { min-width: 0; flex: 1; }
+  .item-pizza { flex: none; width: 4.4rem; height: 4.4rem }
+  @media (min-width: 40rem) { .item-pizza { width: 5.6rem; height: 5.6rem; } }
   .item h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.25rem; line-height: 1.2; color: var(--verde); }
   .item p { margin-top: 0.3rem; font-size: 0.975rem; color: var(--tinta-suave); line-height: 1.45; }
   .item .btn { flex: none; }
