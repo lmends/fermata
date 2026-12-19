@@ -1,0 +1,23 @@
+{
+  "name": "fermata-pizzaria",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "prepare:images": "node scripts/prepare-images.mjs",
+    "test": "node --experimental-strip-types --test tests/unit/*.test.ts",
+    "build": "astro build && node scripts/check-build.mjs",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  }
+}

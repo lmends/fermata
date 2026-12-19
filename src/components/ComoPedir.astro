@@ -1,0 +1,29 @@
+---
+const passos = [
+  { n: '1', t: 'Escolha o sabor', d: 'Veja o cardápio e decida a sua pizza, ou o combo.' },
+  { n: '2', t: 'Toque em pedir', d: 'O WhatsApp abre na conversa com a Fermata, com a mensagem já escrita.' },
+  { n: '3', t: 'Confirme por lá', d: 'Envie a mensagem e combine tamanho, endereço, pagamento e valores direto na conversa.' },
+];
+---
+<section class="secao fundo-verde" id="como-pedir" aria-labelledby="como-titulo">
+  <div class="container">
+    <h2 id="como-titulo">Como pedir</h2>
+    <ol class="passos">
+      {passos.map((p) => (
+        <li>
+          <span class="num" aria-hidden="true">{p.n}</span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  h2 { color: var(--dourado); }
+  .passos { margin-top: 2.4rem; display: grid; gap: 2rem; }
+  @media (min-width: 52rem) { .passos { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .passos li { display: grid; gap: 0.5rem; align-content: start; }
+  .num { font-family: var(--fonte-titulo); font-size: 4.5rem; line-height: 0.9; color: var(--dourado); }
+  .passos p { color: oklch(0.9 0.04 90); }
+</style>

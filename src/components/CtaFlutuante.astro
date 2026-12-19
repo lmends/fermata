@@ -1,0 +1,28 @@
+---
+import IconeChat from './IconeChat.astro';
+import { linkPedidoGeral } from '../lib/whatsapp';
+---
+<div class="cta-flutuante">
+  <a class="btn btn-ouro" href={linkPedidoGeral()} target="_blank" rel="noopener"><IconeChat /> Pedir no WhatsApp</a>
+</div>
+<script>
+  // Esconde o botão flutuante enquanto o botão do hero está visível (evita duplicar).
+  const alvo = document.getElementById('cta-hero');
+  if (alvo && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      document.documentElement.toggleAttribute('data-hero-cta', e.isIntersecting);
+    }).observe(alvo);
+  }
+</script>
+<style>
+  .cta-flutuante {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 50;
+    padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, oklch(0.25 0.05 155 / 0.92), oklch(0.25 0.05 155 / 0));
+    pointer-events: none;
+  }
+  .cta-flutuante .btn { width: 100%; pointer-events: auto; }
+  @media (min-width: 48rem) { .cta-flutuante { display: none; } }
+  :global(html[data-hero-cta]) .cta-flutuante { transform: translateY(120%); opacity: 0; }
+  :global(html[data-hero-cta]) .cta-flutuante .btn { pointer-events: none; }
+</style>

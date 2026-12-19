@@ -1,0 +1,13 @@
+---
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<div class:list={['xadrez', cls]} aria-hidden="true"></div>
+<style>
+  .xadrez {
+    height: 2.5rem;
+    background:
+      repeating-conic-gradient(var(--verde) 0 25%, var(--creme) 0 50%) 0 0 / 2.5rem 2.5rem;
+  }
+  @media (min-width: 48rem) { .xadrez { height: 3.5rem; background-size: 3.5rem 3.5rem; } }
+</style>

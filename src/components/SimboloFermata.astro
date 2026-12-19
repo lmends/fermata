@@ -1,0 +1,9 @@
+---
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<!-- Fermata musical: arco com ponto central, desenhado como linha dourada. -->
+<svg class={cls} viewBox="0 0 120 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+  <path d="M8 54C8 26 30 8 60 8s52 18 52 46" />
+  <circle cx="60" cy="40" r="7" fill="currentColor" stroke="none" />
+</svg>
