@@ -1,50 +1,46 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Fermata Pizzaria Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. WhatsApp-First, Sem Atrito (NON-NEGOTIABLE)
+O único objetivo de conversão é abrir o WhatsApp da pizzaria com mensagem pré-preenchida (`https://wa.me/5532984015105?text=...`, texto codificado). Não há formulário, carrinho, login, pagamento nem coleta de dados pessoais no site. Todo CTA chega ao pedido em no máximo 2 toques.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Conteúdo Verdadeiro
+Preços, sabores, horários, processo de fermentação e depoimentos só entram no site se vierem do dono ou de fonte verificada. Nada de dado inventado; lacunas ficam como placeholders visíveis e marcados `[CONFIRMAR]` até serem resolvidas. Fotos e marcas só com autorização.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Movimento com Propósito e Acessível
+Animações guiam ou dão vida; nunca bloqueiam o pedido. Animar apenas `transform`/`opacity` sempre que possível, preferir recursos nativos (CSS scroll-driven animations, View Transitions), e respeitar `prefers-reduced-motion`. Progressive enhancement: sem suporte ao recurso, a página continua completa.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Performance como Requisito
+Mobile-first. Metas: LCP < 2,0 s em 4G, CLS < 0,05, INP < 200 ms, JS mínimo (alvo < 30 KB gz), imagens AVIF/WebP responsivas, vídeo com poster e lazy-load. Regressão de performance bloqueia a entrega da feature.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Modern Web Guidance Primeiro
+Antes de implementar HTML/CSS/JS de cliente (animação, formulários nativos de UI, imagens, acessibilidade, performance), consultar a skill `modern-web-guidance` (`search` → `retrieve`) e preferir a API de plataforma atual a bibliotecas.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Design com Impeccable
+Toda UI parte do contexto em `PRODUCT.md` (e `DESIGN.md` quando existir) e passa por revisão Impeccable (critique/polish/audit) antes de ser considerada pronta. Evitar visual genérico.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### VII. Simplicidade e Manutenção pelo Dono
+Cardápio e horários vivem em arquivos de dados (`src/data/*.json`); mudar conteúdo não exige mexer em layout. Poucas dependências; cada uma justificada no plan.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Restrições Técnicas e de Conformidade
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Stack: Astro (estático) + CSS moderno; TypeScript apenas para lógica mínima (status aberto/fechado, links WhatsApp, eventos).
+- Hospedagem v1: GitHub Pages via GitHub Actions. Considerar `base` do Astro enquanto em `usuario.github.io/<repo>`. Sem headers HTTP customizados; usar `<meta>` quando aplicável.
+- SEO: HTML semântico, metadados, Open Graph, JSON-LD `LocalBusiness`/`Restaurant`, `sitemap.xml`, `robots.txt` e `llms.txt` publicados na raiz **do domínio próprio** (sem ganho de SEO real em subcaminho).
+- Privacidade (LGPD): sem cookies de rastreio; analytics sem cookie; sem formulário.
+- Acessibilidade: WCAG 2.2 AA, alvos de toque ≥ 44 px, foco visível, contraste adequado.
+- Repositório pode ser público: nunca versionar segredos ou dados privados do dono.
+
+## Fluxo de Desenvolvimento
+
+- Spec-kit: cada feature segue `specify → clarify → plan → tasks → analyze → implement`, em branch `NNN-nome` (roadmap em `docs/PRD.md` §11).
+- Commits convencionais (`feat:`, `fix:`, `docs:`, `chore:`), em português ou inglês de forma consistente; uma versão por feature concluída.
+- Antes de concluir feature: Lighthouse mobile (Perf ≥ 95, A11y 100, SEO 100, BP 100), teste em celular real e checagem com reduced-motion ativo.
+- O PRD (`docs/PRD.md`) é a fonte de requisitos de produto; mudanças de escopo atualizam o PRD no mesmo PR.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Esta constituição prevalece sobre outras práticas do projeto. Emendas exigem registro da mudança, motivo e atualização da versão abaixo. Complexidade adicional (nova dependência, JS extra, novo serviço) deve ser justificada no `plan.md`. Revisões de feature verificam conformidade com os princípios I–VII.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
