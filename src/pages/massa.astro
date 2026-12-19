@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import CtaFlutuante from '../components/CtaFlutuante.astro';
 import FioScroll from '../components/FioScroll.astro';
 import IconeChat from '../components/IconeChat.astro';
+import PizzaSvg from '../components/PizzaSvg.astro';
 import { linkWhatsApp } from '../lib/whatsapp';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const etapas = [
@@ -14,6 +15,13 @@ const etapas = [
   { titulo: 'Vai ao forno', texto: 'Só então recebe a cobertura e assa até a borda ficar crocante e tostada.' },
   { titulo: 'Chega quentinha', texto: 'Sai do forno e vem até você, com a molheira de brigadeiro para fechar a borda.' },
 ];
+const anatomia = [
+  { t: 'Cornicione', d: 'Borda crocante e aerada.', x: 50, y: 7 },
+  { t: 'Cobertura', d: 'Equilibrada e uniforme.', x: 68, y: 38 },
+  { t: 'Finalização e aroma', d: 'Parmesão e orégano.', x: 36, y: 62 },
+  { t: 'Pontos de leopardo', d: 'Indicador da longa fermentação.', x: 84, y: 66 },
+];
+const ingredientes = ['Farinha', 'Fermento', 'Água', 'Sal'];
 ---
 <Base titulo="A massa | Fermata Pizzaria" descricao="Como é a massa de longa fermentação da Fermata Pizzaria, de São João del-Rei: descanso, crescimento e forno." caminho="massa/">
   <Header />
@@ -42,6 +50,29 @@ const etapas = [
       </div>
     </section>
     <Xadrez />
+    <section class="secao ingred" aria-labelledby="ing-titulo">
+      <div class="container">
+        <h2 id="ing-titulo">Só quatro ingredientes</h2>
+        <ul class="ing-lista">
+          {ingredientes.map((i, n) => (<li><span aria-hidden="true">{n + 1}</span>{i}</li>))}
+        </ul>
+        <p class="ing-nota">O resto é tempo: massa aerada, com bordas levemente tostadas.</p>
+      </div>
+    </section>
+    <section class="secao anat" aria-labelledby="anat-titulo">
+      <div class="container anat-grade">
+        <div class="anat-pizza">
+          <PizzaSvg sabor="pepperoni" uid="anat" />
+          {anatomia.map((a, i) => (<span class="anat-ponto" style={`left:${a.x}%;top:${a.y}%`} aria-hidden="true">{i + 1}</span>))}
+        </div>
+        <div>
+          <h2 id="anat-titulo">Anatomia da pizza</h2>
+          <ol class="anat-lista">
+            {anatomia.map((a, i) => (<li><span class="anat-n" aria-hidden="true">{i + 1}</span><div><h3>{a.t}</h3><p>{a.d}</p></div></li>))}
+          </ol>
+        </div>
+      </div>
+    </section>
     <section class="secao" aria-labelledby="passos-titulo">
       <div class="container">
         <h2 id="passos-titulo">Do descanso ao forno</h2>
@@ -76,6 +107,22 @@ const etapas = [
   .massa-slot { aspect-ratio: 4 / 3; border: 2px dashed oklch(0.82 0.1 90 / 0.55); border-radius: var(--raio); background: oklch(0.36 0.06 148); }
   .massa-viva { width: 100%; transform-origin: 50% 90%; }
   h2 { color: var(--verde); }
+  .ingred { padding-bottom: calc(var(--espaco-secao) * 0.6); }
+  .ing-lista { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+  @media (min-width: 40rem) { .ing-lista { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
+  .ing-lista li { display: flex; align-items: center; gap: 0.7rem; padding: 0.9rem 1rem; border: 2px solid var(--verde); border-radius: var(--raio); font-family: var(--fonte-titulo); font-size: clamp(1.15rem, 3.4vw, 1.5rem); color: var(--verde); }
+  .ing-lista li span { font-size: 1.6rem; color: var(--molho); line-height: 1; }
+  .ing-nota { margin-top: 1.2rem; color: var(--tinta-suave); }
+  .anat { background: var(--creme-escuro); }
+  .anat-grade { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 52rem) { .anat-grade { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; } }
+  .anat-pizza { position: relative; width: min(100%, 24rem); margin-inline: auto; }
+  .anat-ponto, .anat-n { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--verde); color: var(--creme); font-weight: 700; font-size: 0.95rem; }
+  .anat-ponto { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 3px var(--creme-escuro); }
+  .anat-lista { margin-top: 1.4rem; display: grid; gap: 1rem; }
+  .anat-lista li { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.9rem; align-items: start; }
+  .anat-lista h3 { color: var(--verde); font-size: 1.25rem; }
+  .anat-lista p { margin-top: 0.15rem; color: var(--tinta-suave); }
   .etapas { margin-top: 1.6rem; display: grid; gap: 1.2rem; max-width: 46rem; }
   .etapa { display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; align-items: start; padding-top: 1.1rem; border-top: 2px solid var(--dourado-escuro); }
   .etapa-num { font-family: var(--fonte-titulo); font-size: 2.6rem; line-height: 1; color: var(--molho); }
