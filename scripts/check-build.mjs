@@ -32,5 +32,20 @@ for (const f of htmls) {
   }
   console.log(`${f}: ${wa.length} links WhatsApp, ${(html.length / 1024).toFixed(1)} KB`);
 }
+// llms.txt e versões em Markdown: existem, sem preço nem pendências, com links dentro do site
+const base = (process.env.BASE_PATH ?? '/').replace(/\/$/, '');
+for (const nome of ['llms.txt', 'cardapio.md', 'massa.md']) {
+  let t = '';
+  try { t = readFileSync(join(dist, nome), 'utf8'); } catch { falha(`${nome} não foi gerado`); continue; }
+  if (!t.startsWith('# ')) falha(`${nome}: deve começar com um título H1`);
+  if (/R\$|\d\s*reais|\[CONFIRMAR\]|\[DOMINIO\]/i.test(t)) falha(`${nome}: preço ou pendência`);
+  if (nome === 'llms.txt') {
+    if (!/^> /m.test(t)) falha('llms.txt: falta o resumo em blockquote');
+    for (const m of t.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
+      const url = new URL(m[1]);
+      if (url.host !== 'wa.me' && url.host !== 'www.instagram.com' && !url.pathname.startsWith(base + '/') && url.pathname !== base) falha(`llms.txt: link fora do base: ${m[1]}`);
+    }
+  }
+}
 if (erros) process.exit(1);
 console.log('check-build OK');

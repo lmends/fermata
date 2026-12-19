@@ -39,4 +39,4 @@ As imagens em `src/assets/` são recortes de prints do Instagram (`docs/refs/`),
 - Dias e horários de funcionamento, área e taxa de entrega, endereço, formas de pagamento.
 - Cores exatas da marca (as atuais foram estimadas do logo) e logo em vetor.
 - Texto da seção "Boa massa pede uma pausa" (diz que a massa fica leve e aerada; validar com o dono).
-- Domínio próprio; `llms.txt`, sitemap e SEO local entram na feature 006, já em domínio próprio.
+- Domínio próprio: o `llms.txt` (e `cardapio.md`, `massa.md`) já é gerado no build a partir dos dados do site, usando `SITE_URL`; no domínio próprio basta definir `SITE_URL`. Sitemap e SEO local entram na feature 006.
