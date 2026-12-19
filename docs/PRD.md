@@ -20,7 +20,11 @@ Site de **uma página** (one-page) para a Fermata Pizzaria, delivery de pizzas d
 | Cidade | São João del-Rei (MG) | Bio |
 | Telefone/WhatsApp | (32) 98401-5105 → `https://wa.me/5532984015105` | Bio + link |
 | Audiência | ~508 seguidores (negócio pequeno, local) | Perfil |
-| Conteúdo | Fotos, carrosséis e vídeos de pizza/preparo, postagem regular (último: 06/12/2026) | Feed |
+| Conteúdo | Fotos, carrosséis e vídeos de pizza/preparo, postagem regular (último: 06/12/2026); 24 posts | Feed + print |
+| Identidade visual (print) | Logo circular **verde-escuro com linha dourada** (fatia de pizza + trigo), "FERMATA" em serifada dourada e "pizzaria" em script; embalagem/artes com **faixa xadrez verde e creme** | `docs/refs/instagram-print-2026-12-19.png` |
+| Voz (print) | Bem-humorada e direta: "Se a vida estiver massa…", "Pizza é janta", "Alguém aí pediu pizza? Entre em contato com a gente e peça a sua!" | Feed |
+| Produto visto no feed | Pizza de borda alta e dourada (calabresa/frios, queijo), massa crua esticada, **pizza doce** com redemoinho de chocolate e creme branco; embalagem de caixa própria | Feed |
+| Cardápio/Funcionamento | Existem como **imagens** nos destaques (dias da semana com datas, ex.: quarta a domingo); texto ilegível no print, precisa do arquivo original | Destaques |
 | Destaques | Funcionamento · Cardápio · Nossas pizzas · Clientes · Preparos | Highlights |
 
 ### Lacunas (a levantar com o dono — bloqueiam o conteúdo final)
@@ -30,7 +34,7 @@ Site de **uma página** (one-page) para a Fermata Pizzaria, delivery de pizzas d
 - [CONFIRMAR] Endereço/ponto de produção (só a cidade é pública).
 - [CONFIRMAR] Detalhes da "longa fermentação" (horas, tipo de fermento, farinha) — é o diferencial, precisa ser exato.
 - [CONFIRMAR] Formas de pagamento (Pix, cartão na entrega, dinheiro).
-- [CONFIRMAR] Logo em alta resolução, paleta/identidade, fotos originais (e autorização de uso).
+- [CONFIRMAR] Logo em alta resolução (vetor se houver) e códigos exatos das cores (verde/dourado/creme); fotos originais e autorização de uso. Os destaques "Cardápio" e "Funcionamento" são imagens: pedir os arquivos originais para transcrever.
 - [CONFIRMAR] Se o número é WhatsApp Business (permite catálogo e mensagens automáticas).
 - [CONFIRMAR] Domínio desejado (ex.: `fermatapizzaria.com.br`) e quem registra.
 - [CONFIRMAR] Quem opera os pedidos no WhatsApp e se o pedido pré-montado (§6.2) atende o fluxo deles.
@@ -92,7 +96,7 @@ Pagamento online, carrinho, login, painel administrativo, integração com iFood
 
 ## 7. Experiência, movimento e identidade
 
-**Direção criativa (proposta, validar com dono):** artesanal-contemporânea — "fermento, tempo e fogo". Fundo quente (creme/farinha), contraste com vermelho-tomate/carvão ou verde-manjericão; tipografia expressiva (display com personalidade + texto legível); fotografia grande e crua, com textura de farinha/massa. Nome "Fermata" (pausa musical prolongada) pode virar conceito: **"a pausa que faz a diferença"** — o tempo da fermentação como marca. **[Validar: o dono usa esse conceito?]**
+**Direção criativa (proposta, validar com dono):** artesanal-contemporânea — "fermento, tempo e fogo", **ancorada na identidade que a marca já usa**: verde-escuro profundo como cor dominante, dourado como acento e creme/farinha como base, com o **padrão xadrez verde/creme** da embalagem como elemento gráfico (por exemplo em divisores e no cardápio). Tipografia expressiva com serifada de contraste para títulos (eco do logo) e texto legível; fotografia grande e crua, com textura de farinha/massa. Voz do texto: leve e bem-humorada, como no Instagram. Nome "Fermata" (pausa musical prolongada) pode virar conceito: **"a pausa que faz a diferença"** — o tempo da fermentação como marca. **[Validar: o dono usa esse conceito?]**
 
 **Movimento (todos com `prefers-reduced-motion` respeitado):**
 - Hero: vídeo curto em loop (muted, `playsinline`, poster otimizado) ou sequência de imagem com leve parallax.

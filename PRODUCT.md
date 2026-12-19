@@ -31,10 +31,11 @@ Site mantido pelo desenvolvedor em regime de permuta (termos a fechar, PRD §12)
 - Não decidido: cardápio e preços, horários, área/taxa de entrega, endereço, pagamento, domínio, analytics específico.
 
 ## Brand Commitments
-Nome: Fermata Pizzaria (@fermatapizzaria). Bio oficial: "Delivery de Pizzas de longa fermentação", São João del-Rei. Logo, cores e voz ainda não verificados **[CONFIRMAR]**. A ideia "Fermata = a pausa que faz a diferença" é proposta nossa, ainda não aprovada pelo dono.
+Nome: Fermata Pizzaria (@fermatapizzaria). Bio oficial: "Delivery de Pizzas de longa fermentação", São João del-Rei.
+Identidade existente (vista no print do Instagram, `docs/refs/instagram-print-2026-12-19.png`): logo circular verde-escuro com linha dourada (fatia de pizza e trigo), "FERMATA" em serifada dourada, "pizzaria" em script; artes e caixas com faixa xadrez verde e creme. Voz bem-humorada e direta ("Se a vida estiver massa…", "Pizza é janta"). Preservar logo e esquema verde/dourado/creme; códigos exatos de cor e arquivo vetorial **[CONFIRMAR]**. A ideia "Fermata = a pausa que faz a diferença" é proposta nossa, ainda não aprovada pelo dono.
 
 ## Evidence on Hand
-Só o perfil público do Instagram (bio, telefone, destaques: Funcionamento, Cardápio, Nossas pizzas, Clientes, Preparos, ~508 seguidores). Não há cardápio, preços, fotos originais, logo nem depoimentos no repositório. Não inventar nenhum deles.
+Perfil público do Instagram (bio, telefone, 24 posts, ~508 seguidores, destaques: Funcionamento, Cardápio, Nossas pizzas, Clientes, Preparos) e um print em `docs/refs/instagram-print-2026-12-19.png`. Cardápio e funcionamento existem só como imagens nos destaques, ilegíveis no print. Não há preços transcritos, fotos originais, logo em alta resolução nem depoimentos no repositório. Não inventar nenhum deles.
 
 ## Product Principles
 1. Um caminho só: tudo leva ao WhatsApp em até dois toques.
