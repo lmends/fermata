@@ -4,17 +4,17 @@ import logo from '../assets/logo.png';
 import IconeChat from './IconeChat.astro';
 import IconeInstagram from './IconeInstagram.astro';
 import { contato } from '../data/contato';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 import { linkPedidoGeral } from '../lib/whatsapp';
 ---
 <header class="topo">
   <div class="container topo-int">
-    <a class="marca" href={base} aria-label="Fermata Pizzaria, início">
+    <a class="marca" href={`${base}/`} aria-label="Fermata Pizzaria, início">
       <Image src={logo} alt="" width={64} height={64} densities={[1, 2]} loading="eager" />
       <span class="marca-nome">Fermata <span>Pizzaria</span></span>
     </a>
     <nav class="topo-nav" aria-label="Principal">
-      <a href={`${base}massa/`}>A massa</a>
+      <a href={`${base}/massa/`}>A massa</a>
       <a class="topo-ig" href={contato.instagram} target="_blank" rel="noopener" aria-label="Instagram da Fermata"><IconeInstagram /></a>
     </nav>
     <a class="btn btn-claro btn-pequeno topo-cta" href={linkPedidoGeral()} target="_blank" rel="noopener">

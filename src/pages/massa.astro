@@ -7,7 +7,7 @@ import CtaFlutuante from '../components/CtaFlutuante.astro';
 import FioScroll from '../components/FioScroll.astro';
 import IconeChat from '../components/IconeChat.astro';
 import { linkWhatsApp } from '../lib/whatsapp';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const etapas = [
   { titulo: 'Descansa', texto: 'A massa de longa fermentação ganha tempo para crescer devagar. Sem pressa, sem atalho.' },
   { titulo: 'Cresce', texto: 'Com o tempo ela fica leve, aerada e cheia de sabor.' },
@@ -51,7 +51,7 @@ const etapas = [
         </ol>
         <div class="massa-acoes">
           <a class="btn btn-ouro massa-pedir" href={linkWhatsApp('Olá, Fermata! Quero pedir uma pizza. Vim pelo site.')} target="_blank" rel="noopener"><IconeChat /> Pedir no WhatsApp</a>
-          <a class="btn btn-contorno" href={`${base}#cardapio`}>Ver o cardápio</a>
+          <a class="btn btn-contorno" href={`${base}/#cardapio`}>Ver o cardápio</a>
         </div>
       </div>
     </section>

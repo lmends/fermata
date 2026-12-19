@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import molheira from '../assets/brigadeiro-molheira.jpg';
 import { brinde } from '../data/cardapio';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <section class="secao fermentacao" id="brinde" aria-labelledby="brinde-titulo">
   <div class="container">
@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL;
       <span class="brinde-fio-caixa" aria-hidden="true"><span class="brinde-fio"></span></span>
     </div>
 
-    <a class="massa-chamada" href={`${base}massa/`}>
+    <a class="massa-chamada" href={`${base}/massa/`}>
       <span class="massa-chamada-texto">
         <strong>Boa massa pede uma pausa</strong>
         <span>Conheça a nossa massa de longa fermentação</span>

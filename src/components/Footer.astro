@@ -6,7 +6,7 @@ import { contato } from '../data/contato';
 import IconeInstagram from './IconeInstagram.astro';
 import IconeChat from './IconeChat.astro';
 import { linkPedidoGeral } from '../lib/whatsapp';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Xadrez />
 <footer class="rodape fundo-verde-fundo">
@@ -19,8 +19,8 @@ const base = import.meta.env.BASE_URL;
     <nav class="rodape-nav" aria-label="Links do rodapé">
       <a class="rodape-icone" href={contato.instagram} target="_blank" rel="noopener"><IconeInstagram /> Instagram</a>
       <a class="rodape-icone" href={linkPedidoGeral()} target="_blank" rel="noopener"><IconeChat /> WhatsApp</a>
-      <a href={`${base}#cardapio`}>Cardápio</a>
-      <a href={`${base}massa/`}>A massa</a>
+      <a href={`${base}/#cardapio`}>Cardápio</a>
+      <a href={`${base}/massa/`}>A massa</a>
     </nav>
   </div>
 </footer>
