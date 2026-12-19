@@ -17,9 +17,10 @@ Uso: referência visual interna para o site. Não publicar no site sem autoriza�
 | 10 | Fatia com miolo aerado | Foto real do miolo para a página da massa |
 | 11 | "Combo duplo": calabresa + marguerita + refri 1 L | Confirma os combos como oferta real (o post mostra preço; o site não mostra) |
 | 12 | Pepperoni em close | Foto real de sabor |
-| 13 | Logo vetorial verde e dourado (fatia + trigo) | Pedir o arquivo original ao dono |
 
 Observações:
 - Os posts mostram preço (ex.: combo duplo). O site segue sem preços, como combinado.
 - Frases reais da marca: "Massa aerada, bordas levemente tostadas", "massa artesanal de longa fermentação".
 - Os quadros são de vídeo comprimido: servem de referência, não de arquivo final. As fotos finais devem vir do dono, em alta.
+- Os quadros 05 e 06 mostram também trechos de outros posts ao redor (rolagem do feed).
+- O logo vetorial não ficou em nenhum quadro limpo (aparece parcial no post de calabresa de 28/abr). Pedir o arquivo original ao dono.
