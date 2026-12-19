@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-19
 
-**Status**: Draft
+**Status**: Implementado (v0.1.0)
 
 **Input**: User description: "Feature 001 do roadmap do PRD (docs/PRD.md): fundação e primeira versão publicada do site de uma página da Fermata Pizzaria, com identidade visual da marca (verde, dourado, creme, xadrez), hero com movimento, botão de pedido no WhatsApp, cardápio real (extraído do story do Instagram) **sem preços**, menção ao brinde (molheira de brigadeiro 50% cacau) e publicação em endereço público para o dono aprovar. Hospedagem: GitHub Pages."
 
