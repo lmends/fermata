@@ -20,12 +20,12 @@ ul, ol { padding: 0; list-style: none; }
 h1, h2, h3 {
   font-family: var(--fonte-titulo);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.08;
   text-wrap: balance;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
 }
-h1 { font-size: clamp(2.7rem, 9vw, 5.6rem); }
-h2 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); }
+h1 { font-size: clamp(2.35rem, 8.2vw, 4.9rem); }
+h2 { font-size: clamp(1.9rem, 5vw, 3.2rem); }
 h3 { font-size: clamp(1.3rem, 2.6vw, 1.6rem); line-height: 1.15; letter-spacing: 0; }
 p { text-wrap: pretty; max-width: 65ch; }
 
@@ -66,8 +66,16 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .btn-ouro { background: var(--dourado); color: var(--verde-fundo); box-shadow: 0 0.6rem 1.4rem -0.7rem oklch(0.1 0.03 155 / 0.6); }
 .btn-ouro:hover { transform: translateY(-2px); box-shadow: 0 0.9rem 1.6rem -0.7rem oklch(0.1 0.03 155 / 0.7); background: oklch(0.84 0.13 88); }
 .btn-ouro:active { transform: translateY(0); box-shadow: 0 0.3rem 0.8rem -0.5rem oklch(0.1 0.03 155 / 0.6); }
-.btn-contorno { border-color: currentColor; color: var(--verde); background: transparent; }
-.btn-contorno:hover { background: var(--verde); color: var(--creme); border-color: var(--verde); }
+/* "Pedir": o chocolate escorre e enche o botão no toque/hover. */
+.btn-contorno { position: relative; isolation: isolate; overflow: hidden; border-color: var(--verde); color: var(--verde); background: transparent; }
+.btn-contorno::before {
+  content: ''; position: absolute; inset: -1px; z-index: -1;
+  background: var(--choco); border-radius: inherit;
+  clip-path: inset(0 0 100% 0 round 0 0 50% 50%);
+  transition: clip-path 0.55s var(--ease-saida);
+}
+.btn-contorno:hover, .btn-contorno:focus-visible, .btn-contorno:active { color: var(--creme); border-color: var(--choco); }
+.btn-contorno:hover::before, .btn-contorno:focus-visible::before, .btn-contorno:active::before { clip-path: inset(0 0 -2px 0 round 0 0 50% 50%); }
 .btn-contorno:active { transform: translateY(1px); }
 .btn-pequeno { min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 0.975rem; }
 .btn-claro { border-color: var(--creme); color: var(--creme); }

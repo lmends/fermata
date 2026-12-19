@@ -45,6 +45,13 @@
       animation-range: entry 5% cover 40%;
     }
 
+    @keyframes fio-cai { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -1rem 0); } }
+    .brinde-fio {
+      animation: fio-cai linear both;
+      animation-timeline: view();
+      animation-range: entry 55% cover 70%;
+    }
+
     /* Etapas da fermentação surgem em sequência */
     @keyframes etapa-entra {
       from { opacity: 0; translate: 0 1.5rem; }

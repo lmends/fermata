@@ -10,8 +10,12 @@
   --tinta: oklch(0.22 0.035 155);
   --tinta-suave: oklch(0.40 0.04 155);
 
-  --fonte-titulo: 'Gloock', 'Georgia', serif;
-  --fonte-texto: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-titulo: 'Shrikhand', 'Georgia', serif;
+  --fonte-script: 'Yellowtail', 'Brush Script MT', cursive;
+  --fonte-texto: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --choco: oklch(0.36 0.06 48);
+  --choco-escuro: oklch(0.27 0.05 45);
+  --choco-luz: oklch(0.55 0.07 55);
 
   --espaco-secao: clamp(4.5rem, 11vw, 8.5rem);
   --largura: 72rem;

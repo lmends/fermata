@@ -36,6 +36,7 @@ const etapas = [
       </div>
     </div>
 
+    <div class="brinde-wrap">
     <div class="brinde fundo-verde">
       <div class="brinde-texto">
         <h2>{brinde.titulo}</h2>
@@ -53,6 +54,8 @@ const etapas = [
         />
       </figure>
     </div>
+    <span class="brinde-fio" aria-hidden="true"></span>
+    </div>
   </div>
 </section>
 <style>
@@ -66,7 +69,20 @@ const etapas = [
   .etapa h3 { color: var(--verde); }
   .etapa p { margin-top: 0.5rem; color: var(--tinta-suave); }
 
-  .brinde { margin-top: clamp(4rem, 9vw, 7rem); border-radius: var(--raio); overflow: hidden; display: grid; }
+  .brinde-wrap { position: relative; z-index: 2; margin-top: clamp(4rem, 9vw, 7rem); }
+  /* O fio de brigadeiro da foto atravessa a borda do cartão e escorre para a seção seguinte. */
+  .brinde-fio {
+    position: absolute; left: 50%; top: calc(100% - 1px); translate: -50% 0;
+    width: 0.5rem; height: 5rem; border-radius: 0 0 0.3rem 0.3rem;
+    background: linear-gradient(90deg, var(--choco-escuro), var(--choco) 40%, var(--choco-luz) 62%, var(--choco));
+  }
+  .brinde-fio::after {
+    content: ''; position: absolute; left: 50%; bottom: -0.45rem; translate: -50% 0;
+    width: 0.85rem; height: 1.1rem; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: radial-gradient(circle at 35% 30%, var(--choco-luz) 0 12%, var(--choco) 45%, var(--choco-escuro));
+  }
+  @media (min-width: 52rem) { .brinde-fio { left: 74.3%; height: 15rem; } }
+  .brinde {  border-radius: var(--raio); overflow: hidden; display: grid; }
   @media (min-width: 52rem) { .brinde { grid-template-columns: 1fr 1.1fr; align-items: stretch; } }
   .brinde-texto { padding: clamp(1.8rem, 5vw, 3.5rem); align-self: center; }
   .brinde-texto p { margin-top: 1rem; font-size: 1.15rem; color: oklch(0.9 0.04 90); }

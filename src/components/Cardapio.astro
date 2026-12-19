@@ -1,6 +1,6 @@
 ---
 import { sabores, combo, bebidas, baseComum } from '../data/cardapio';
-import { linkPedidoSabor, linkPedidoCombo, linkPedidoBebida } from '../lib/whatsapp';
+import { linkPedidoSabor, linkPedidoCombo } from '../lib/whatsapp';
 import IconeChat from './IconeChat.astro';
 const salgadas = sabores.filter((s) => s.grupo === 'salgada');
 const doces = sabores.filter((s) => s.grupo === 'doce');
@@ -57,9 +57,6 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
             <h4>{b.nome}</h4>
             <p>{b.tamanho}</p>
           </div>
-          <a class="btn btn-contorno btn-pequeno" href={linkPedidoBebida(b.nome)} target="_blank" rel="noopener">
-            Incluir<span class="sr-only"> {b.nome} no pedido</span>
-          </a>
         </li>
       ))}
     </ul>
@@ -77,7 +74,7 @@ const doces = sabores.filter((s) => s.grupo === 'doce');
   }
   .item { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding-block: 1.2rem; border-bottom: 1px dashed var(--dourado-escuro); }
   .item-texto { min-width: 0; }
-  .item h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.35rem; line-height: 1.15; color: var(--verde); }
+  .item h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.25rem; line-height: 1.2; color: var(--verde); }
   .item p { margin-top: 0.3rem; font-size: 0.975rem; color: var(--tinta-suave); line-height: 1.45; }
   .item .btn { flex: none; }
   .combo { margin-top: clamp(2.8rem, 6vw, 4.2rem); padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: var(--raio); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.4rem; }

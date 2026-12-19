@@ -1,0 +1,35 @@
+---
+// Borda de chocolate derretido: gotas de comprimentos diferentes que passam por cima da faixa xadrez.
+// Tile SVG repetido na horizontal (sem distorcer as gotas); a revelação é um clip-path ligado ao scroll.
+const W = 420;
+const gotas = [
+  { x: 36, l: 70 }, { x: 98, l: 34 }, { x: 150, l: 104 }, { x: 214, l: 52 },
+  { x: 268, l: 84 }, { x: 330, l: 40 }, { x: 386, l: 62 },
+];
+const H = 120;
+const corpo = gotas.map(({ x, l }) =>
+  `<path d="M${x - 20} 0V9Q${x - 5.5} 9 ${x - 5.5} 26V${l}A5.5 5.5 0 0 0 ${x + 5.5} ${l}V26Q${x + 5.5} 9 ${x + 20} 9V0Z"/><circle cx="${x}" cy="${l + 1}" r="8.2"/>`).join('');
+const brilho = gotas.map(({ x, l }) =>
+  `<path d="M${x - 2.4} 30V${l - 4}" stroke="#a97a58" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="${x - 3}" cy="${l - 1}" r="2" fill="#c49670" fill-opacity=".6"/>`).join('');
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g fill="#4a2f22"><rect width="${W}" height="9"/>${corpo}</g>${brilho}</svg>`;
+const uri = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+---
+<div class="gotejar" aria-hidden="true" style={`--tile: ${uri}`}></div>
+<style>
+  .gotejar { position: relative; z-index: 3; height: 0; }
+  .gotejar::before {
+    content: ''; position: absolute; inset-inline: 0; top: 0; height: 120px;
+    background: var(--tile) 0 0 / 420px 120px repeat-x;
+    filter: drop-shadow(0 6px 5px oklch(0.15 0.03 45 / 0.35));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes derrete { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -10px 0); } }
+      .gotejar::before {
+        animation: derrete linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+    }
+  }
+</style>

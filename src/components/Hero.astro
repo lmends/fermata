@@ -18,6 +18,7 @@ import { linkPedidoGeral } from '../lib/whatsapp';
       </div>
     </div>
     <figure class="hero-imagem">
+      <span class="fio-choco" aria-hidden="true"></span>
       <SimboloFermata class="hero-simbolo" />
       <Image
         src={fatia}
@@ -32,7 +33,7 @@ import { linkPedidoGeral } from '../lib/whatsapp';
   </div>
 </section>
 <style>
-  .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(4rem, 9vw, 7rem); overflow: clip; }
+  .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(4rem, 9vw, 7rem); overflow-x: clip; position: relative; }
   .hero-grade { display: grid; gap: clamp(2rem, 6vw, 4rem); align-items: center; }
   @media (min-width: 60rem) { .hero-grade { grid-template-columns: 1.05fr 0.95fr; } }
   .hero-texto h1 { max-width: 14ch; }
@@ -40,12 +41,32 @@ import { linkPedidoGeral } from '../lib/whatsapp';
   .hero-acoes { margin-top: 2.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.8rem; }
   .hero-link { font-weight: 700; color: var(--dourado); text-decoration-thickness: 2px; }
   .hero-link:hover { text-decoration-thickness: 4px; }
+  .hero-texto { position: relative; z-index: 1; }
   .hero-imagem { position: relative; will-change: transform; }
+  /* Fio de brigadeiro: cai de fora da tela e encontra o fio da foto (49,5% da largura). */
+  .fio-choco {
+    position: absolute; z-index: 0; left: 49.5%; bottom: calc(100% - 0.4rem); translate: -50% 0;
+    width: 0.5rem; height: 160vh; border-radius: 0 0 0.3rem 0.3rem;
+    background: linear-gradient(90deg, var(--choco-escuro), var(--choco) 40%, var(--choco-luz) 62%, var(--choco));
+  }
+  .fio-choco::after {
+    content: ''; position: absolute; left: 50%; bottom: -0.35rem; translate: -50% 0;
+    width: 0.8rem; height: 1rem; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: radial-gradient(circle at 35% 30%, var(--choco-luz) 0 12%, var(--choco) 45%, var(--choco-escuro));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes derrama { from { translate: -50% -100%; } }
+    .fio-choco { animation: derrama 1.9s cubic-bezier(0.5, 0, 0.35, 1) 0.25s both; }
+    .hero-imagem img { animation: pousa 0.9s var(--ease-saida) both; }
+    @keyframes pousa { from { opacity: 0; translate: 0 1.2rem; } }
+  }
   .hero-imagem img {
     width: 100%; aspect-ratio: 797 / 473; object-fit: cover;
     border-radius: var(--raio);
     box-shadow: 0 2rem 3rem -1.5rem oklch(0.1 0.03 155 / 0.7);
   }
   .hero-imagem :global(.hero-simbolo) { position: absolute; z-index: 1; width: 5.5rem; right: 0.6rem; top: -2.7rem; color: var(--dourado); }
+  /* No celular a foto vem primeiro: o fio cai direto nela, sem cruzar o título. */
+  @media (max-width: 59.99rem) { .hero-imagem { order: -1; margin-top: 1rem; } .hero { padding-top: 0; } }
   @media (max-width: 59.99rem) { .hero-imagem :global(.hero-simbolo) { width: 4.2rem; top: -2.1rem; right: 0.8rem; } }
 </style>
