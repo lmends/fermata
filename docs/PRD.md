@@ -121,7 +121,14 @@ Arquivo `/llms.txt` na raiz do site (Markdown, formato da proposta llmstxt.org),
 
 - **Astro (estático)** + CSS moderno puro (sem framework de UI) + TypeScript mínimo para: status aberto/fechado, geração dos links do WhatsApp, eventos de analytics.
 - **Dados em arquivo único** (`src/data/cardapio.json` e `horarios.json`): atualizar cardápio/horário = editar um arquivo, sem tocar no layout.
-- **Hospedagem:** Cloudflare Pages ou Netlify (grátis, CDN, HTTPS). Domínio `.com.br` a cargo do cliente.
+- **Hospedagem (decidido): GitHub Pages**, para enviar a primeira versão ao dono. Deploy via GitHub Actions (`withastro/action`). Consequências:
+  - Só conteúdo estático (ok, o site é estático) e HTTPS grátis.
+  - **Caminho base:** enquanto estiver em `usuario.github.io/<repo>/`, configurar `site` e `base` no Astro e usar caminhos relativos ao base em links, imagens e no `llms.txt`. Com domínio próprio (CNAME) o `base` volta a `/`.
+  - Não dá para definir headers HTTP (CSP, etc.): usar `<meta http-equiv>` onde possível; aceitar a limitação.
+  - `llms.txt`, `robots.txt` e `sitemap.xml` só ficam na **raiz do domínio** em domínio próprio; em `usuario.github.io/<repo>/` ficam num subcaminho e crawlers/IA não os procuram ali. Por isso a versão de demonstração serve para aprovação, e **o SEO real só vale após o domínio próprio** (ex.: `fermatapizzaria.com.br` apontado ao Pages).
+  - Repositório público (no plano grátis) → não versionar dados privados do dono; fotos só com autorização.
+  - Limites suaves: ~1 GB de site, 100 GB/mês de banda — suficiente se as imagens forem otimizadas.
+  - Domínio `.com.br` a cargo do cliente (~R$ 40/ano).
 - Alternativa simples: HTML/CSS/JS sem build. Descartada por dificuldade de manter imagens responsivas e dados do cardápio, mas viável se quisermos zero dependências. [DECIDIR na constituição]
 - Responsabilidade das referências: modern-web-guidance consultado a cada feature de CSS/HTML/performance (`search` → `retrieve`).
 
@@ -136,21 +143,21 @@ Arquivo `/llms.txt` na raiz do site (Markdown, formato da proposta llmstxt.org),
 
 | # | Feature | Entrega |
 |---|---|---|
-| 001 | Fundação | Projeto Astro, tokens de design, layout, fontes, deploy preview |
+| 001 | Fundação | Projeto Astro, tokens de design, layout, fontes, **deploy no GitHub Pages (Actions) com `base` configurado** — gera a URL de demonstração para o dono |
 | 002 | Hero + CTA WhatsApp + status aberto/fechado | Primeira dobra funcional |
 | 003 | Cardápio com "Pedir esta" | Dados em JSON, filtros, links por sabor |
 | 004 | Seção longa fermentação (scroll-driven) | Storytelling animado |
 | 005 | Prova social, bastidores, horários/área | Conteúdo completo |
 | 006 | SEO técnico + `llms.txt` + JSON-LD | Indexação e IA |
 | 007 | Performance/A11y/QA + analytics | Lighthouse alvo, testes em celular real |
-| 008 | Entrega e treinamento | Domínio, Google Business, guia de edição do cardápio |
+| 008 | Entrega e treinamento | Domínio próprio no Pages (CNAME + HTTPS), `base` → `/`, publicar `llms.txt`/sitemap na raiz, Google Business, guia de edição do cardápio |
 
 ## 12. Permuta — pontos a alinhar (antes da v001)
 
 - Escopo fechado = este PRD (mudanças grandes viram nova rodada).
 - Contrapartida (quantidade de pizzas / período / consumo) — **[ACORDAR]**, por escrito.
 - Cessão de uso de fotos/vídeos/nome pelo dono; direitos do site e do código (quem é dono, quem mantém).
-- Quem paga domínio/hospedagem (hospedagem grátis; domínio ~R$ 40/ano).
+- Quem paga domínio/hospedagem (GitHub Pages grátis; domínio ~R$ 40/ano).
 - Manutenção pós-entrega (inclusa por X meses? atualização de cardápio?).
 - Crédito do desenvolvedor no rodapé; autorização de usar o projeto no portfólio.
 - Prazo e responsável por aprovar em cada etapa.
