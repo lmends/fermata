@@ -1,0 +1,49 @@
+---
+import '@fontsource/gloock/400.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/motion.css';
+import { contato } from '../data/contato';
+
+const titulo = 'Fermata Pizzaria | Pizza de longa fermentação em São João del-Rei';
+const descricao = 'Delivery de pizzas de longa fermentação em São João del-Rei. Escolha o sabor e peça direto pelo WhatsApp.';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const og = `${site}${base}/og.jpg`;
+const url = `${site}${base}/`;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#1f3a2a" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Restaurant',
+      name: contato.nome,
+      description: descricao,
+      url,
+      telephone: '+55' + contato.whatsapp.slice(2),
+      servesCuisine: 'Pizza',
+      address: { '@type': 'PostalAddress', addressLocality: 'São João del-Rei', addressRegion: 'MG', addressCountry: 'BR' },
+      sameAs: [contato.instagram],
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#cardapio">Ir para o cardápio</a>
+    <slot />
+  </body>
+</html>

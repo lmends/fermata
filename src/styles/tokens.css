@@ -1,0 +1,21 @@
+/* Cores estimadas a partir do logo e das artes do Instagram. Validar com o dono. */
+:root {
+  --verde: oklch(0.31 0.06 155);
+  --verde-fundo: oklch(0.25 0.05 155);
+  --verde-claro: oklch(0.40 0.06 155);
+  --dourado: oklch(0.80 0.13 88);
+  --dourado-escuro: oklch(0.52 0.10 80);
+  --creme: oklch(0.955 0.025 90);
+  --creme-escuro: oklch(0.91 0.035 88);
+  --tinta: oklch(0.22 0.035 155);
+  --tinta-suave: oklch(0.40 0.04 155);
+
+  --fonte-titulo: 'Gloock', 'Georgia', serif;
+  --fonte-texto: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --espaco-secao: clamp(4.5rem, 11vw, 8.5rem);
+  --largura: 72rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --raio: 1.1rem;
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+}

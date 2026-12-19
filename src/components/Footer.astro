@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Xadrez from './Xadrez.astro';
+import { contato } from '../data/contato';
+---
+<Xadrez />
+<footer class="rodape fundo-verde-fundo">
+  <div class="container rodape-int">
+    <Image src={logo} alt="Logo da Fermata Pizzaria" width={72} height={72} loading="lazy" />
+    <div>
+      <p class="rodape-nome">{contato.nome}</p>
+      <p class="rodape-sub">Delivery de pizzas de longa fermentação · {contato.cidade}</p>
+    </div>
+    <nav class="rodape-nav" aria-label="Links do rodapé">
+      <a href={contato.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#como-pedir">Como pedir</a>
+    </nav>
+  </div>
+</footer>
+<style>
+  .rodape { padding-block: 2.5rem calc(2.5rem + 4.5rem); }
+  @media (min-width: 48rem) { .rodape { padding-block: 2.5rem; } }
+  .rodape-int { display: grid; gap: 1.4rem; align-items: center; justify-items: start; }
+  @media (min-width: 52rem) { .rodape-int { grid-template-columns: auto 1fr auto; gap: 2rem; } }
+  .rodape img { width: 4.5rem; height: 4.5rem; border-radius: 50%; }
+  .rodape-nome { font-family: var(--fonte-titulo); font-size: 1.5rem; color: var(--dourado); }
+  .rodape-sub { font-size: 0.95rem; color: oklch(0.88 0.04 90); }
+  .rodape-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+  .rodape-nav a { padding-block: 0.6rem; font-weight: 600; }
+</style>
